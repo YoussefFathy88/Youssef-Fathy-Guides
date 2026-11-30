@@ -1,0 +1,208 @@
+---
+title: "تطبيقك بالذكاء الاصطناعي يطلع صح في 3 خطوات"
+slug: build-app-with-ai-setup
+order: 5
+status: published
+date: 2026-11-30
+author: Youssef Mohamed Fathy
+summary: خطوة بخطوة بالصور والأوامر، التصميم الأول قبل الكود، وتجربة التطبيق في المتصفح أوتوماتيك، وربط خدماتكم
+tags: [Claude Design, Claude Code, Playwright MCP, Connectors, Supabase]
+---
+
+<div dir="rtl">
+
+## باختصار
+
+1. **قبل أي كود:** اطلبوا من Claude يعمل **تصميم** للتطبيق، واختاروا الشكل اللي عاجبكم.
+2. **سلّموا التصميم** لـ Claude Code عشان يبنيه.
+3. **ركّبوا Playwright MCP**، عشان Claude يفتح المتصفح ويجرب التطبيق بنفسه.
+4. **اربطوا خدماتكم** (زي Supabase و Cloudflare) من صفحة **Connectors**.
+
+## الخطوة 1: صمموا الأول بـ Claude Design
+
+الفكرة: تشوفوا شكل التطبيق بعينكم **قبل** ما يتكتب أي كود. كده بتختاروا الشكل الصح من الأول، بدل ما تغيروا في الكود بعدين.
+
+### ازاي تفتحوه
+
+- **في تطبيق Claude أو claude.ai:** اكتبوا إنكم عايزين تصميم، أو من خانة الرسالة اختاروا **Output** وبعدها **Design**.
+- **في Claude Code:** اطلبوا منه يعمل تصميم للفكرة، أو اكتبوا الأمر ده:
+
+<div dir="ltr">
+
+```
+/design
+```
+
+</div>
+
+### مثال لطلب تقدروا تنسخوه
+
+```
+قبل ما تكتب أي كود، استخدم Claude Design
+واعمل 3 أشكال مختلفة للشاشة الرئيسية لتطبيق متابعة العادات اليومية.
+الألوان: أخضر وبرتقالي، والتطبيق بالعربي (من اليمين للشمال).
+خليني أشوف الأشكال وأختار واحد قبل ما نبدأ.
+```
+
+### هتشوفوا إيه
+
+Claude هيعرضلكم كذا شكل جنب بعض، وتختاروا الأحسن. ده مثال حقيقي من تطبيقي Groo:
+
+<GuideImage
+  src="/guides/build-app-with-ai-setup/design-options-3.png"
+  alt="Claude Design بيعرض 3 أشكال للشاشة الرئيسية لتطبيق Groo: قايمة بسيطة، كروت ملونة، وكروت بيضا بشريط تقدم"
+  caption="Claude Design عرضلنا 3 أشكال لشاشة Groo الرئيسية، واخترنا واحد منهم."
+/>
+
+### عدّلوا لحد ما يعجبكم
+
+اكتبوا تعليقاتكم على التصميم ("خلي الكروت اللي خلصت ملونة كلها")، و Claude يعدّل، مرة ورا مرة.
+
+<GuideImage
+  src="/guides/build-app-with-ai-setup/design-edit.png"
+  alt="شاشة Groo قبل وبعد التعديل: على اليمين الكروت بيضا، وعلى الشمال الكروت اللي خلصت بقت ملونة بالكامل"
+  caption="على اليمين قبل التعديل، وعلى الشمال بعد تعليق واحد: الكروت اللي خلصت بقت ملونة."
+/>
+
+### سلّموه لـ Claude Code
+
+لما التصميم يعجبكم: من فوق على اليمين دوسوا **Export**، وبعدها **Handoff to Claude Code**. هتلاقوا اختيارين:
+
+- **Send to local coding agent**: لو Claude Code شغال على جهازكم.
+- **Send to Claude Code Web**: لو بتستخدموه من المتصفح.
+
+## الخطوة 2: خلّوا Claude يجرب التطبيق بنفسه (Playwright MCP)
+
+Playwright MCP بيخلي Claude يفتح متصفح حقيقي، ويدوس على الزراير، ويملا الفورمز، وياخد صور للشاشة. يعني يجرب التطبيق زي أي مستخدم، ويشوف المشاكل ويصلحها.
+
+### هتحتاجوا
+
+- Node.js نسخة 20 أو أحدث.
+
+### التركيب (مرة واحدة)
+
+افتحوا برنامج Terminal واكتبوا:
+
+<div dir="ltr">
+
+```
+claude mcp add playwright npx @playwright/mcp@latest
+```
+
+</div>
+
+وعشان تتأكدوا إنه اتركب:
+
+<div dir="ltr">
+
+```
+claude mcp list
+```
+
+</div>
+
+أو جوه Claude Code اكتبوا `/mcp`. أول مرة تستخدموه، المتصفح بيتحمّل لوحده.
+
+<GuideImage
+  src="/guides/build-app-with-ai-setup/playwright-mcp.png"
+  alt="صفحة Playwright MCP الرسمية على GitHub من Microsoft"
+  caption="صفحة Playwright MCP الرسمية على GitHub (من Microsoft)."
+/>
+
+### مثال لطلب
+
+```
+افتح التطبيق على http://localhost:3000 باستخدام Playwright،
+جرّب تعمل حساب جديد وتسجل دخول،
+ولو لقيت أي مشكلة قولّي عليها وصلّحها.
+```
+
+## الخطوة 3: اربطوا خدماتكم (Connectors و MCPs تانية)
+
+معظم الخدمات اللي بتستخدموها ليها ربط جاهز مع Claude. لما تربطوها، Claude يقدر يشوف قاعدة البيانات أو الاستضافة بتاعتكم، ويساعدكم تحلوا المشاكل بسهولة.
+
+### في تطبيق Claude أو claude.ai
+
+1. في الشات، دوسوا **+** تحت على الشمال.
+2. اختاروا **Connectors**، وبعدها **Manage connectors**.
+3. دوسوا **+** جنب Connectors، ودوّروا على الخدمة (مثلًا Supabase).
+4. دوسوا **Connect** وسجلوا دخول في الخدمة.
+
+أو من **Customize** ثم **Connectors**. وتقدروا تشوفوا كل الخدمات المتاحة في صفحة **Connectors and plugins** على claude.com/connectors:
+
+<GuideImage
+  src="/guides/build-app-with-ai-setup/connectors-page.png"
+  alt="صفحة Connectors and plugins على موقع Claude وفيها خانة بحث"
+  caption="صفحة Connectors and plugins: فيها كل الخدمات اللي ليها ربط جاهز."
+/>
+
+<GuideImage
+  src="/guides/build-app-with-ai-setup/connectors-supabase.png"
+  alt="البحث عن Supabase في صفحة Connectors وظهور نتيجة Supabase"
+  caption="اكتبوا اسم الخدمة في البحث، زي Supabase، ودوسوا + جنبها."
+/>
+
+### في Claude Code (بأمر واحد)
+
+**Supabase:**
+
+<div dir="ltr">
+
+```
+claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp"
+```
+
+</div>
+
+وبعدها جوه Claude Code اكتبوا `/mcp`، اختاروا **supabase**، ودوسوا **Authenticate**.
+
+**Cloudflare** (نفس الأمر العام، بالعنوان الرسمي من Cloudflare):
+
+<div dir="ltr">
+
+```
+claude mcp add --transport http cloudflare https://mcp.cloudflare.com/mcp
+```
+
+</div>
+
+**Sentry** (لمتابعة الأخطاء):
+
+<div dir="ltr">
+
+```
+claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
+```
+
+</div>
+
+أي خدمة تانية: دوروا في صفحات الشرح بتاعتها على كلمة **MCP**، هتلاقوا العنوان، وبعدها نفس الأمر:
+
+<div dir="ltr">
+
+```
+claude mcp add --transport http <name> <url>
+```
+
+</div>
+
+## ملاحظات بصراحة
+
+- **الفيديو قال "Design Feature جوه Claude Code".** الأدق إن اسمه **Claude Design**، وده منتج من Anthropic. بتفتحوه من شات Claude، أو من Claude Code بالأمر `/design`.
+- **الصفحة القديمة claude.ai/design** هتتقفل يوم 14 ديسمبر 2026. التصميم دلوقتي بيتعمل جوه الشات نفسه.
+- **التكلفة:** Claude Design متاح في كل الخطط، حتى المجانية، وبيستهلك من حدود اشتراككم. و Connectors متاحة لكل الخطط، والخطة المجانية ليها Connector واحد بس من النوع المخصص (Custom).
+- **الأمان:** Supabase نفسها بتنبّه إن ربط الذكاء الاصطناعي بمشاريعكم فيه مخاطرة. خلّوا الموافقة اليدوية شغالة، وجربوا على مشروع تجريبي الأول، مش على بيانات حقيقية.
+- **متحطوش أي Token أو باسورد** في الشات أو في الأوامر اللي بتشاركوها.
+
+## المصادر
+
+- [Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)
+- [Claude Design (Anthropic Labs)](https://www.anthropic.com/news/claude-design-anthropic-labs)
+- [Playwright MCP على GitHub](https://github.com/microsoft/playwright-mcp)
+- [Claude Code: MCP](https://code.claude.com/docs/en/mcp)
+- [Connectors في Claude](https://support.claude.com/en/articles/11176164)
+- [Connectors and plugins](https://claude.com/connectors)
+- [Supabase MCP](https://supabase.com/docs/guides/getting-started/mcp)
+- [Cloudflare MCP servers](https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/)
+
+</div>
