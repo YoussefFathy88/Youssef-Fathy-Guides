@@ -1,0 +1,130 @@
+---
+title: "مساعد ذكاء اصطناعي واحد بس، ووصّلوه بالأدوات اللي محتاجينها"
+slug: ai-tools-connectors
+order: 6
+status: published
+date: 2026-12-03
+author: Youssef Mohamed Fathy
+summary: ملخص أهم الأدوات، وازاي توصلوها بمساعد واحد بدل ما تلاحقوا كل أداة جديدة، خطوة بخطوة بالصور، ومين فيهم ليه خطة مجانية
+tags: [Claude, ChatGPT, Gemini, Connectors, ElevenLabs, Higgsfield]
+---
+
+<div dir="rtl">
+
+## باختصار
+
+1. **اختاروا مساعد واحد بس**: Claude أو ChatGPT أو Gemini، واشتغلوا بيه في كل حاجة.
+2. **اللي مش بيعرف يعمله**، وصّلوه بالأداة اللي بتعمله من صفحة **Connectors**.
+3. **اطلبوا من جوه الشات**، والمساعد هو اللي يكلم الأداة ويرجعلكم النتيجة.
+4. **ابدأوا بالخطة المجانية** لو الأداة ليها خطة مجانية، ولو لقيتوا نفسكم بتستخدموها كتير ساعتها فكروا تشتركوا.
+
+## الخطوة 1: ازاي توصلوا أداة بـ Claude
+
+1. في الشات، دوسوا **+** تحت على الشمال.
+2. اختاروا **Connectors**، وبعدها **Manage connectors**.
+3. دوسوا **+** جنب Connectors، ودوّروا على اسم الأداة.
+4. دوسوا **Connect** وسجلوا دخول في الأداة.
+
+أو من **Customize** ثم **Connectors**. وكل الأدوات الجاهزة موجودة في صفحة **Connectors and plugins** على claude.com/connectors:
+
+<GuideImage
+  src="/guides/ai-tools-connectors/connectors-page.png"
+  alt="صفحة Connectors and plugins على موقع Claude"
+  caption="صفحة Connectors and plugins: فيها كل الأدوات اللي ليها ربط جاهز مع Claude."
+/>
+
+<GuideImage
+  src="/guides/ai-tools-connectors/search-tools.png"
+  alt="البحث في صفحة Connectors بيظهر Google Drive و Gmail و Google Calendar و Canva"
+  caption="اكتبوا في البحث، وهتلاقوا أدوات زي Google Drive و Gmail و Canva."
+/>
+
+### في ChatGPT و Gemini
+
+- **ChatGPT:** اسمها هناك **Plugins**، من **Settings** ثم **Plugins**. شرحها بالصور في [دليل ChatGPT plugins](https://yousseffathy88.github.io/Youssef-Fathy-Guides/guides/chatgpt-plugins/).
+- **Gemini:** اسمها **Connected Apps**، من **Settings & help** ثم **Connected Apps**، وبعدها تكتبوا **@** واسم الأداة في الشات.
+
+## الخطوة 2: أهم الأدوات
+
+### صوت بالذكاء الاصطناعي: ElevenLabs
+
+<GuideImage
+  src="/guides/ai-tools-connectors/search-elevenlabs.png"
+  alt="نتيجة البحث عن ElevenLabs في صفحة Connectors"
+  caption="ElevenLabs موجودة في صفحة Connectors."
+/>
+
+- **من صفحة Connectors:** نسخة مختصرة فيها الصوت، والأصوات، وتحويل الكلام لنص، وإدارة مساعدين الصوت.
+- **النسخة الكاملة** (فيها كمان المؤثرات الصوتية والمزيكا والصور والفيديو): من **Customize** ثم **Connectors** ثم **Add custom connector**، والاسم ElevenLabs، والعنوان ده:
+
+<div dir="ltr">
+
+```
+https://api.elevenlabs.io/v1/mcp
+```
+
+</div>
+
+- **الخطة المجانية:** 10,000 كريدت في الشهر، يعني حوالي 10 دقايق صوت. الخطة المجانية مش للاستخدام التجاري.
+
+مثال لطلب:
+
+```
+باستخدام ElevenLabs، اعمل تعليق صوتي بالعربي المصري للنص ده،
+بصوت هادي وواضح، وابعتلي الملف.
+```
+
+### فيديو وصور بالذكاء الاصطناعي: Higgsfield
+
+- بتعمل فيديو وصور وصوت، وفيها أكتر من 30 موديل.
+- بتتوصل كـ Custom connector: من **Customize** ثم **Connectors** ثم **Add custom connector**، والاسم Higgsfield، والعنوان ده:
+
+<div dir="ltr">
+
+```
+https://mcp.higgsfield.ai/mcp
+```
+
+</div>
+
+- **مهم:** الربط مع Claude محتاج **اشتراك مدفوع** في Higgsfield. الخطة المجانية بتاعتها شغالة على موقعهم بس.
+
+مثال لطلب:
+
+```
+باستخدام Higgsfield، اعمل فيديو 5 ثواني لفنجان قهوة على مكتب،
+والبخار طالع منه، بإضاءة الصبح.
+```
+
+### أدوات تانية مفيدة (موجودة في صفحة Connectors)
+
+- **Canva:** تدوّر في تصميماتك وتعمل تصميمات جديدة وتصدّرها.
+- **Notion:** تدوّر في صفحاتك وتحدّثها.
+- **Google Drive:** تلاقي ملفاتك وتقراها وترفع ملفات.
+- **Gmail:** تلخص الإيميلات وتكتب ردود.
+- **Google Calendar:** تنظم مواعيدك واجتماعاتك.
+- **Figma:** تعمل diagrams وكود من التصميمات.
+- **Supabase:** تدير قواعد البيانات وتسجيل الدخول والتخزين.
+- **Slack:** تبعت رسايل وتجيب بيانات من الشغل.
+
+## ملاحظات بصراحة
+
+- **في الفيديو قلت "Hexfield"**، والاسم الصح **Higgsfield**.
+- **"ابدأوا بالخطة المجانية"** صح لـ ElevenLabs، لكن Higgsfield محتاجة اشتراك مدفوع عشان تشتغل مع Claude.
+- **Claude المجاني:** الأدوات اللي في صفحة Connectors متاحة لكل الناس، لكن الخطة المجانية ليها Custom connector واحد بس. يعني تختاروا يا النسخة الكاملة من ElevenLabs، يا Higgsfield.
+- **ChatGPT المجاني:** فيه Plugins، بس بعض الأدوات بتختلف حسب الخطة والبلد.
+- **Gemini:** أسماء القوايم ممكن تختلف شوية حسب نسختكم.
+- **متحطوش أي باسورد أو Token** في الشات.
+
+## المصادر
+
+- [Connectors في Claude](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)
+- [Custom connectors في Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+- [Connectors and plugins](https://claude.com/connectors)
+- [ElevenLabs MCP](https://elevenlabs.io/docs/eleven-api/resources/mcp-server)
+- [ElevenLabs pricing](https://elevenlabs.io/pricing)
+- [Higgsfield + Claude](https://higgsfield.ai/blog/claude-higgsfield-mcp-creative-studio)
+- [ChatGPT plugins](https://help.openai.com/en/articles/11487775)
+- [Gemini Connected Apps](https://support.google.com/gemini/answer/15229592)
+
+</div>
