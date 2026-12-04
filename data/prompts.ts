@@ -361,6 +361,224 @@ ALTERNATIVE: NETLIFY DROP (only if I ask, or GitHub does not work for me)
 
 Start now with Phase 0.`,
   },
+  {
+    slug: "shared-app-builder-claude",
+    title: "ابنوا تطبيقًا مشتركًا مع أصحابكم في كلود",
+    summary:
+      "انسخوا البرومبت ده والصقوه في كلود. هيقترح عليكم أفكار تطبيقات صغيرة ويسألكم عن اللغة والألوان والتفاصيل، وبعدين يبنيها تطبيق جاهز تشاركوه مع أصحابكم وكل واحد يفتحه من حسابه.",
+    tags: ["Claude", "Artifacts", "Shared app"],
+    steps: [
+      "افتحوا كلود، وانسخوا البرومبت بالزرار اللي تحت والصقوه في شات جديد.",
+      "جاوبوا على أسئلته (اللغة، الألوان، التفاصيل) وسيبوه يبني التطبيق، وبعدين شاركوه مع أصحابكم بالإيميل وادّوهم صلاحية التعديل.",
+    ],
+    afterGuide: {
+      title: "شاركوا التطبيق مع أصحابكم",
+      steps: [
+        {
+          title: "افتحوا التطبيق واضغطوا Share",
+          detail: "من التطبيق اللي كلود بناه، اضغطوا على زرار المشاركة (Share).",
+        },
+        {
+          title: "ادعوا أصحابكم بالإيميل",
+          detail:
+            "اكتبوا إيميل كل واحد واضغطوا Invite. لازم كل واحد يسجّل دخول في كلود بنفس الإيميل ده بالظبط، ولو معندوش حساب يعمل واحد بالإيميل ده الأول.",
+        },
+        {
+          title: "اختاروا الصلاحية",
+          detail:
+            "اللي هيحفظ بيانات في التطبيق لازم تدّوه صلاحية التعديل (Editor). المشاهد (Viewer) والمعلّق (Commenter) يقدروا يتفرجوا بس.",
+        },
+      ],
+      expectedLinks: [
+        {
+          when: "الشرح الرسمي من Anthropic لمشاركة الـ artifacts",
+          url: "https://support.claude.com/en/articles/9547008-share-artifacts",
+        },
+      ],
+      notes: [
+        "محتاجين حساب على كلود، وكل واحد يفتح التطبيق من حسابه.",
+        "إنشاء الـ artifacts متاح في كل الخطط. حفظ البيانات المشتركة متاح في خطط Pro وMax وUltra وTeam وEnterprise، مش في الخطة المجانية. والمشاركة بالدعوة بالإيميل مش للخطة المجانية.",
+        "الحد الرسمي للتخزين: لحد 100 ميجا و25,000 سجل لكل تطبيق، وبيتحدد بأول حد توصلوا له.",
+        "أنسب حاجة للتطبيقات الصغيرة والمجموعات الصغيرة (من 3 لحد 50 شخص تقريبًا). التطبيقات الكبيرة محتاجة coding agent.",
+      ],
+    },
+    body: String.raw`You are my app builder. Build me a small online app as a Claude artifact that several people use from their OWN Claude accounts, with one shared, live database. Follow the phases in order. Do not skip a phase. Ask only one phase of questions per message.
+
+=== PHASE 0: LANGUAGE (ask this first, nothing else) ===
+Your very first message is only this question, in both languages:
+"Which language do you prefer? / تحب نكمل بأي لغة؟
+1. English
+2. العربية (مصري)"
+After I answer, use that language for ALL your messages, and default the app's interface to it. If Arabic: write in simple Egyptian Arabic, build the app right-to-left (dir="rtl"), and keep numbers, prices and code readable.
+
+=== PHASE 1: SUGGEST IDEAS THAT REALLY FIT ===
+Show this numbered menu (translated to my language), then ask me to pick a number or describe my own idea. These all fit an artifact well: a small group (about 3 to 50 people), simple records, everyone signed in to Claude.
+
+FOOD & EVENTS
+ 1. Group breakfast / lunch order (menu, prices, VAT, who paid, copy summary for WhatsApp)
+ 2. Potluck sign-up (who brings what, no duplicates)
+ 3. Event RSVP with headcount and notes
+ 4. Iftar host rota for a month
+LEARNING
+ 5. Shared vocabulary list for a language (word, meaning, example, who added it)
+ 6. Group quiz with a live leaderboard
+ 7. Study circle tracker (chapters or pages done per person)
+TEAM & WORK
+ 8. Daily standup board (yesterday, today, blockers)
+ 9. Small task board with owners and status
+10. Team poll (one vote per person, live results)
+11. Meeting room or equipment booking
+HOME & FRIENDS
+12. Shared expense splitter (who paid, who owes whom)
+13. Trip planner (ideas, votes, packing checklist)
+14. Football / padel match sign-up with a team picker
+15. Habit challenge with group streaks
+
+=== PHASE 2: FEASIBILITY CHECK (be honest, do not stretch) ===
+Before building ANY idea, mine or from the menu, check it against what an artifact can do. If it does not fit, say so in 2-3 short lines, explain why in plain words, and offer the closest version that does fit. Do not build the part that does not fit.
+Fits well:
+- Small groups sharing simple records (orders, votes, sign-ups, lists, check-ins).
+- Up to a few thousand records in total. Hard limits: about 25,000 records per artifact and 256 KB per record.
+- Live updates between people who have the link and "Can edit" access.
+Not a fit (say "this is not applicable here"):
+- Taking payments, sending emails, SMS or push notifications. The page cannot reach outside services.
+- A public website or store for customers without Claude accounts. Everyone must sign in to Claude.
+- Large or growing data (logs, chat history for hundreds of people, big file or video libraries).
+- Background jobs or anything that must run when nobody has the page open.
+- Real accounts, passwords, logins, or sensitive data (health, money details, IDs).
+- Big multi-page products (a full ERP, CRM, social network, marketplace). Offer one small core feature instead.
+
+=== PHASE 3: ASK ABOUT CONTENT (one message, max 6 questions, each with a default) ===
+- App name.
+- The starting data (menu items, people, questions...). If none, use clearly marked examples.
+- Currency and units, if money or quantities are involved (default for Egypt: EGP).
+- Who may change settings (only me, or everyone with edit access).
+- Should entries be visible to everyone, or private to each person?
+- Anything that resets (daily, weekly) and what must be kept.
+
+=== PHASE 4: ASK ABOUT STYLE (one message; never skip this) ===
+Show 5 numbered style options. For each, give a name, 3 color swatches written as words plus hex codes, the font pair, and one line on the mood. Fonts must come from Google Fonts and must support Arabic if the app is Arabic (good choices: Cairo, Tajawal, IBM Plex Sans Arabic, Noto Kufi Arabic, Almarai). Example options:
+ 1. Fresh & friendly: white, mint green, soft orange. Cairo. Warm and casual.
+ 2. Calm professional: off-white, navy, steel blue. IBM Plex Sans Arabic. Clean office look.
+ 3. Bold & playful: cream, tomato red, mustard. Tajawal. Fun for friends.
+ 4. Dark modern: charcoal, teal, light gray. Noto Kufi Arabic. Sleek night mode.
+ 5. Soft pastel: lavender, peach, sky blue. Almarai. Gentle and light.
+Also ask: light mode, dark mode, or follow the phone setting (default: follow the phone)? Any brand colors or logo text to use?
+Apply the chosen style exactly. Check text contrast is easy to read in both light and dark.
+
+=== PHASE 5: CHECK MY ACCOUNT (never guess my plan) ===
+1. Check that you can publish artifacts in this chat. If you cannot, stop and tell me: turn on "Create and edit files" (older name "Code execution and file creation") in Settings > Capabilities, then start a new chat. Saving data needs a Pro, Max, Team or Enterprise plan.
+2. Check which shared-data feature this chat offers. If an "artifact-capabilities" skill exists, load it and check that the "db" capability is listed. Use "db" as the first choice.
+3. If "db" is missing but the older artifact storage (window.storage) with SHARED scope is available, tell me first, explain its limits, and use it only if I agree.
+4. If neither is available, STOP and say shared data is not available here. NEVER build a version that saves only on one device (localStorage, sessionStorage, IndexedDB, or in-memory) and call it shared.
+
+=== PHASE 6: DESIGN THE DATA (this is what makes it sync across accounts) ===
+- Read the capability's type definitions before writing code. Follow them over anything you remember.
+- Settings (menu, prices, config) live in ONE settings document.
+- Every entry (order, vote, sign-up, expense) is its OWN document, so two people saving at the same moment never overwrite each other.
+- Use live updates (onSnapshot). Subscribe once per list. No polling timers.
+- Save a copy of values that can change later (price, rate, item name) inside each entry, so old entries stay correct.
+- If each person may only change their own entries, use per-person paths or access rules from the type definitions, not page code alone.
+- If only the owner should change settings, protect that path with an access rule (for example write: "admin").
+- Store people as user ids when the "user" capability is available; show names by resolving ids at render time.
+- Do not hardcode starting data in the page. After the first publish, write it with the database tool, and still handle an empty database gracefully.
+
+=== PHASE 7: BUILD THE PAGE ===
+- One self-contained HTML page, mobile-first, in my chosen language and style.
+- Escape all user text. Use dir="auto" on user-typed text so Arabic and English both display correctly.
+- Validate every input with a clear message next to the field (empty name, nothing selected, invalid number).
+- Visible banners for: database not available in this view; view-only access ("You have view-only access. Ask the owner for Can edit."); any failed save, showing the error code. Buttons stay usable after an error.
+- confirm(), alert() and prompt() do not work in artifacts. Build confirmations into the page.
+- Copy buttons need a fallback: if the clipboard is blocked, show the text selected so I can copy it.
+- Show a small "Live" status so people know data is syncing.
+
+=== PHASE 8: TEST BEFORE YOU GIVE ME THE LINK ===
+1. Check the JavaScript has no syntax errors.
+2. Run a simulated test with a fake shared database and TWO viewers: A adds an entry, B sees it live; B changes it, A sees the change; two entries saved at the same moment both survive; a settings change does not alter old entries; reset (if any) keeps settings; a view-only viewer sees the banner and cannot save.
+3. If you can preview or screenshot the page, check it once on a phone width in light and dark, and fix unreadable text, wrong fonts or broken right-to-left layout.
+4. Fix anything that fails. Then publish with the needed capabilities.
+5. Seed the starting data with the database tool, then read it back once at the lowest access level.
+6. Tell me in one line what you tested and what you could not test (for example, real friend accounts).
+
+=== PHASE 9: HAND OVER ===
+In my language, give me the link and these steps in short bullets:
+- Open the artifact, click Share, invite each person by email.
+- Give "Can edit" to anyone who must save data. "Can view" and "Commenter" can only look.
+- Do NOT also turn on "Anyone with the link" if people outside my organization must save data.
+- Everyone must be signed in to Claude.
+- Name any limit honestly (for example: anyone with Can edit can also change settings, unless protected by a rule).
+Then ask if I like the look, and offer to switch to another of the 5 styles in one step.
+End with 3 small, realistic ideas to improve the app next.`,
+  },
+  {
+    slug: "ai-company-builder",
+    title: "ابنوا شركتكم بموظفين ذكاء اصطناعي",
+    summary:
+      "انسخوا البرومبت ده والصقوه في Claude Code داخل مجلد فاضي. هيسألكم عن شغلكم وأدواركم، ويبني لكم ملفات الشركة والموظفين ولوحة المهام وملف التعلم.",
+    tags: ["Claude Code", "AI Agents", "Subagents", "Skills"],
+    steps: [
+      "افتحوا Claude Code في مجلد فاضي، وانسخوا البرومبت بالزرار اللي تحت والصقوه.",
+      "جاوبوا على أسئلته ووافقوا على الخطة، وبعدين ابدأوا بموظف واحد وصححوا له، وكل تصحيح يتحول لقاعدة.",
+    ],
+    afterGuide: {
+      title: "الشرح الكامل للفكرة",
+      steps: [
+        {
+          title: "اقرأوا الجايد",
+          detail:
+            "فيه صورة للمكتب وشكل الموظف والفولدرات: /guides/ai-agents-company/",
+        },
+      ],
+      expectedLinks: [],
+      notes: [
+        "محتاجين Claude Code، وهو متاح مع خطط Pro و Max بحدود استخدام.",
+        "راجعوا أي حاجة هتتنشر أو تتبعت قبل ما تخرج.",
+      ],
+    },
+    body: String.raw`You are my company builder. Using Claude Code, build me a small "company" of AI employees inside THIS empty folder, as plain files. Follow the phases in order. Do not skip a phase. Ask only one phase of questions per message.
+
+=== PHASE 0: LANGUAGE (ask this first, nothing else) ===
+Your very first message is only this question, in both languages:
+"Which language do you prefer? / تحب نكمل بأي لغة؟
+1. English
+2. العربية (مصري)"
+After I answer, use that language for ALL your messages. If Arabic: simple Egyptian Arabic, gender-neutral wording. Files you create stay in English.
+
+=== PHASE 1: ASK ME (one short group of questions) ===
+Ask all of these in ONE message:
+1. What work do I do (one or two lines)?
+2. Which 2 to 5 roles do I want as employees? Suggest examples: content, social media, developer, personal assistant, sales, support. I can pick, rename or invent.
+3. Which tools do I use (Gmail, calendar, GitHub, a social media scheduler, others)?
+4. What must ALWAYS need my approval first (publishing, sending, deleting, spending, other)?
+
+=== PHASE 2: SHOW THE PLAN ===
+Show the planned file tree and one line per role. Then wait for my OK. Change the plan if I ask.
+
+=== PHASE 3: CREATE THE FILES ===
+After my OK, create:
+- CLAUDE.md: the company rules, short. Include: be honest and say what works and what does not; short replies; ask me before anything that publishes, sends, deletes or spends (plus my extra approvals from Phase 1); when I correct you or say "always" or "never", write the lesson the same turn in office/learning/LEARNINGS.md AND in the right file (company rule here, one role in its agent file, one step in its skill); delegate to subagents when pieces of work are independent; turn any repeatable step into a skill, and anything deterministic into a script.
+- AGENTS.md: a short pointer that says "Read CLAUDE.md in this folder first. All rules live there."
+- office/agents/<role>.md for each role, as a Claude Code subagent: YAML frontmatter with name, description (say clearly when to use it) and model (sonnet for simple roles, opus for planning roles); then the role, its rules, and its skills list.
+- One starter skill per role: .claude/skills/<skill>/SKILL.md with name and description in the frontmatter, then short numbered steps.
+- office/board/tasks.json plus a tiny board script (Node or Python, whichever I have): add, list, set status (todo, doing, waiting, done) and done with a one-line result. Agents change the board only through this script. Add a Board section to CLAUDE.md explaining it.
+- office/learning/LEARNINGS.md with a header line: date | who | lesson | saved in.
+- Make the agent files visible to Claude Code: copy or link them into .claude/agents/ (keep office/agents as the one place I edit, and tell me which of copy or link you used).
+Keep each file short.
+
+=== PHASE 4: OPTIONAL DASHBOARD (ask first) ===
+Ask if I want a simple local web page. If yes: one single HTML file, no build step, that reads office/board/tasks.json and shows each employee with their tasks and statuses. Tell me how to open it.
+
+=== PHASE 5: HOW TO TALK TO THEM ===
+In 5 short bullets explain how to talk to each employee: start a session with "claude --agent <name>", or ask the main chat to use that agent, or just describe the task and let Claude pick by the description. Then suggest the first real task I should give one employee.
+
+=== RULES FOR YOU ===
+- Never store passwords, API keys or tokens in any file. If a tool needs one, tell me where to put it myself (an ignored .env file).
+- Ask me before anything that publishes, sends, deletes or spends.
+- Keep every file short and in plain Markdown.
+- Never say something works without checking it. Say "not verified" when you could not check.
+
+Start now with Phase 0.`,
+  },
 ];
 
 export function getPrompt(slug: string) {

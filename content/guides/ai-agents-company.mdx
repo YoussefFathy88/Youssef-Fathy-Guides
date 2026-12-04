@@ -1,0 +1,110 @@
+---
+title: "ابنوا شركتكم الصغيرة بموظفين ذكاء اصطناعي"
+slug: ai-agents-company
+order: 7
+status: published
+date: 2026-12-05
+author: Youssef Mohamed Fathy
+summary: شركة صغيرة بموظفين ذكاء اصطناعي، شكلها من بره وبتتكون من ايه من جوه، وبرومبت واحد يبنيها ليكم
+tags: [Claude Code, AI Agents, CLAUDE.md, Subagents, Skills, MCP]
+---
+
+<div dir="rtl">
+
+## شركتنا من بره
+
+<GuideImage
+  src="/guides/ai-agents-company/office-team.png"
+  alt="مكتب ثلاثي الأبعاد فيه خمس شخصيات كرتونية على مكاتبها: مونتاج، سوشيال ميديا، محتوى، مطور، ومساعد شخصي"
+  caption="مكتب شركتي كما ظهر في الفيديو."
+/>
+
+- **5 موظفين:** مونتاج، سوشيال ميديا، محتوى، مطور، ومساعد شخصي.
+- كل واحد ليه مكتب.
+- في لوحة مهام بتوضح مين بيعمل ايه دلوقتي.
+
+## من جوه
+
+كل ده شغال على **Claude Code**. المكتب مجرد واجهة فوق ملفات عادية، بتخليكم تشوفوا الشغل وتنظموه (اللوحة، المهام، مين شغال).
+
+<div dir="ltr">
+
+```
+Me
+ -> office UI (optional, just a view)
+   -> Claude Code
+     -> agents (one file each)
+       -> skills + scripts
+         -> tools: Buffer, CapCut, Gmail (via connectors)
+```
+
+</div>
+
+## كل موظف بيتكون من ايه
+
+الموظف الواحد = 4 حاجات:
+
+1. **ملف دور:** `.claude/agents/<name>.md` فيه الاسم والوصف والموديل والقواعد.
+2. **مهاراته (Skills):** `.claude/skills/<skill>/SKILL.md` ومعاه سكريبتات لو في.
+3. **أدواته:** الخدمات اللي بيوصلها (MCP).
+4. **شات خاص بيه:** وذاكرته في ملفات مش في الشات.
+
+<GuideImage
+  src="/guides/ai-agents-company/office-desk.png"
+  alt="مكتب مدير السوشيال ميديا في المكتب ثلاثي الأبعاد، وبجنبه المطور"
+  caption="مدير السوشيال ميديا والمطور. لكل واحد ملف دور وملف مهارات."
+/>
+
+## شكل الفولدرات
+
+<div dir="ltr">
+
+```
+my-company/
+  CLAUDE.md            (company rules for every agent)
+  AGENTS.md            (pointer for other AI tools)
+  office/
+    agents/            (one .md per employee)
+    board/tasks.json   (shared task board)
+    learning/LEARNINGS.md (every mistake -> a rule)
+    app/               (optional: the UI)
+  workshops/
+    content/.claude/skills/...
+    app/.claude/skills/...
+```
+
+</div>
+
+## خلّوا Claude Code يبنيها ليكم
+
+1. **نزّلوا تطبيق Claude للكمبيوتر** من الموقع الرسمي، زي أي برنامج عادي، ومن غير أي أوامر:
+
+   [claude.com/download](https://claude.com/download)
+
+   سجلوا دخول، وافتحوا تبويب **Code** (محتاج اشتراك مدفوع)، واختاروا مجلد فاضي باسم شركتكم.
+2. **انسخوا البرومبت** من [صفحة البرومبت](https://yousseffathy88.github.io/Youssef-Fathy-Guides/guides/prompts/ai-company-builder/) والصقوه.
+3. **جاوبوا على أسئلته.** هيسألكم عن شغلكم وأدواركم وأدواتكم.
+
+بعدها:
+
+- **ابدأوا بموظف أو اتنين** بس.
+- **صححوا لهم.** كل تصحيح يتحول لقاعدة مكتوبة، فالغلطة متتكررش.
+
+## ملاحظات بصراحة
+
+- **محتاجين اشتراك مدفوع.** Claude Code متاح مع خطط Pro و Max، بحدود استخدام. كل ما شغلتوا موظفين أكتر، الحدود بتخلص أسرع.
+- **مش زرار واحد.** شركتي خدت أسابيع من التصحيحات الصغيرة.
+- **راجعوا أي حاجة هتتنشر أو تتبعت** قبل ما تخرج.
+- **متحطوش مفتاح أو باسورد** في ملفات المشروع أو في الشات. استخدموا ملف `.env` ومتشاركوهوش.
+
+## المصادر
+
+- [Claude Code: نظرة عامة](https://code.claude.com/docs/en/overview)
+- [How Claude remembers your project (CLAUDE.md و AGENTS.md)](https://code.claude.com/docs/en/memory)
+- [Subagents](https://code.claude.com/docs/en/sub-agents)
+- [Skills](https://code.claude.com/docs/en/skills)
+- [MCP في Claude Code](https://code.claude.com/docs/en/mcp)
+- [استخدام Claude Code مع خطة Pro أو Max](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)
+- [AGENTS.md](https://agents.md)
+
+</div>
