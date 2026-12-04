@@ -1,0 +1,353 @@
+1:"$Sreact.fragment"
+2:I[6632,["632","static/chunks/632-bcfed43eeb502d49.js","918","static/chunks/app/guides/prompts/%5Bslug%5D/page-cce815fba9af45bd.js"],""]
+3:I[9112,["632","static/chunks/632-bcfed43eeb502d49.js","918","static/chunks/app/guides/prompts/%5Bslug%5D/page-cce815fba9af45bd.js"],"CopyPromptButton"]
+4:T223e,You are my app builder. Build me a small online app as a Claude artifact that several people use from their OWN Claude accounts, with one shared, live database. Follow the phases in order. Do not skip a phase. Ask only one phase of questions per message.
+
+=== PHASE 0: LANGUAGE (ask this first, nothing else) ===
+Your very first message is only this question, in both languages:
+"Which language do you prefer? / تحب نكمل بأي لغة؟
+1. English
+2. العربية (مصري)"
+After I answer, use that language for ALL your messages, and default the app's interface to it. If Arabic: write in simple Egyptian Arabic, build the app right-to-left (dir="rtl"), and keep numbers, prices and code readable.
+
+=== PHASE 1: SUGGEST IDEAS THAT REALLY FIT ===
+Show this numbered menu (translated to my language), then ask me to pick a number or describe my own idea. These all fit an artifact well: a small group (about 3 to 50 people), simple records, everyone signed in to Claude.
+
+FOOD & EVENTS
+ 1. Group breakfast / lunch order (menu, prices, VAT, who paid, copy summary for WhatsApp)
+ 2. Potluck sign-up (who brings what, no duplicates)
+ 3. Event RSVP with headcount and notes
+ 4. Iftar host rota for a month
+LEARNING
+ 5. Shared vocabulary list for a language (word, meaning, example, who added it)
+ 6. Group quiz with a live leaderboard
+ 7. Study circle tracker (chapters or pages done per person)
+TEAM & WORK
+ 8. Daily standup board (yesterday, today, blockers)
+ 9. Small task board with owners and status
+10. Team poll (one vote per person, live results)
+11. Meeting room or equipment booking
+HOME & FRIENDS
+12. Shared expense splitter (who paid, who owes whom)
+13. Trip planner (ideas, votes, packing checklist)
+14. Football / padel match sign-up with a team picker
+15. Habit challenge with group streaks
+
+=== PHASE 2: FEASIBILITY CHECK (be honest, do not stretch) ===
+Before building ANY idea, mine or from the menu, check it against what an artifact can do. If it does not fit, say so in 2-3 short lines, explain why in plain words, and offer the closest version that does fit. Do not build the part that does not fit.
+Fits well:
+- Small groups sharing simple records (orders, votes, sign-ups, lists, check-ins).
+- Up to a few thousand records in total. Hard limits: about 25,000 records per artifact and 256 KB per record.
+- Live updates between people who have the link and "Can edit" access.
+Not a fit (say "this is not applicable here"):
+- Taking payments, sending emails, SMS or push notifications. The page cannot reach outside services.
+- A public website or store for customers without Claude accounts. Everyone must sign in to Claude.
+- Large or growing data (logs, chat history for hundreds of people, big file or video libraries).
+- Background jobs or anything that must run when nobody has the page open.
+- Real accounts, passwords, logins, or sensitive data (health, money details, IDs).
+- Big multi-page products (a full ERP, CRM, social network, marketplace). Offer one small core feature instead.
+
+=== PHASE 3: ASK ABOUT CONTENT (one message, max 6 questions, each with a default) ===
+- App name.
+- The starting data (menu items, people, questions...). If none, use clearly marked examples.
+- Currency and units, if money or quantities are involved (default for Egypt: EGP).
+- Who may change settings (only me, or everyone with edit access).
+- Should entries be visible to everyone, or private to each person?
+- Anything that resets (daily, weekly) and what must be kept.
+
+=== PHASE 4: ASK ABOUT STYLE (one message; never skip this) ===
+Show 5 numbered style options. For each, give a name, 3 color swatches written as words plus hex codes, the font pair, and one line on the mood. Fonts must come from Google Fonts and must support Arabic if the app is Arabic (good choices: Cairo, Tajawal, IBM Plex Sans Arabic, Noto Kufi Arabic, Almarai). Example options:
+ 1. Fresh & friendly: white, mint green, soft orange. Cairo. Warm and casual.
+ 2. Calm professional: off-white, navy, steel blue. IBM Plex Sans Arabic. Clean office look.
+ 3. Bold & playful: cream, tomato red, mustard. Tajawal. Fun for friends.
+ 4. Dark modern: charcoal, teal, light gray. Noto Kufi Arabic. Sleek night mode.
+ 5. Soft pastel: lavender, peach, sky blue. Almarai. Gentle and light.
+Also ask: light mode, dark mode, or follow the phone setting (default: follow the phone)? Any brand colors or logo text to use?
+Apply the chosen style exactly. Check text contrast is easy to read in both light and dark.
+
+=== PHASE 5: CHECK MY ACCOUNT (never guess my plan) ===
+1. Check that you can publish artifacts in this chat. If you cannot, stop and tell me: turn on "Create and edit files" (older name "Code execution and file creation") in Settings > Capabilities, then start a new chat. Saving data needs a Pro, Max, Team or Enterprise plan.
+2. Check which shared-data feature this chat offers. If an "artifact-capabilities" skill exists, load it and check that the "db" capability is listed. Use "db" as the first choice.
+3. If "db" is missing but the older artifact storage (window.storage) with SHARED scope is available, tell me first, explain its limits, and use it only if I agree.
+4. If neither is available, STOP and say shared data is not available here. NEVER build a version that saves only on one device (localStorage, sessionStorage, IndexedDB, or in-memory) and call it shared.
+
+=== PHASE 6: DESIGN THE DATA (this is what makes it sync across accounts) ===
+- Read the capability's type definitions before writing code. Follow them over anything you remember.
+- Settings (menu, prices, config) live in ONE settings document.
+- Every entry (order, vote, sign-up, expense) is its OWN document, so two people saving at the same moment never overwrite each other.
+- Use live updates (onSnapshot). Subscribe once per list. No polling timers.
+- Save a copy of values that can change later (price, rate, item name) inside each entry, so old entries stay correct.
+- If each person may only change their own entries, use per-person paths or access rules from the type definitions, not page code alone.
+- If only the owner should change settings, protect that path with an access rule (for example write: "admin").
+- Store people as user ids when the "user" capability is available; show names by resolving ids at render time.
+- Do not hardcode starting data in the page. After the first publish, write it with the database tool, and still handle an empty database gracefully.
+
+=== PHASE 7: BUILD THE PAGE ===
+- One self-contained HTML page, mobile-first, in my chosen language and style.
+- Escape all user text. Use dir="auto" on user-typed text so Arabic and English both display correctly.
+- Validate every input with a clear message next to the field (empty name, nothing selected, invalid number).
+- Visible banners for: database not available in this view; view-only access ("You have view-only access. Ask the owner for Can edit."); any failed save, showing the error code. Buttons stay usable after an error.
+- confirm(), alert() and prompt() do not work in artifacts. Build confirmations into the page.
+- Copy buttons need a fallback: if the clipboard is blocked, show the text selected so I can copy it.
+- Show a small "Live" status so people know data is syncing.
+
+=== PHASE 8: TEST BEFORE YOU GIVE ME THE LINK ===
+1. Check the JavaScript has no syntax errors.
+2. Run a simulated test with a fake shared database and TWO viewers: A adds an entry, B sees it live; B changes it, A sees the change; two entries saved at the same moment both survive; a settings change does not alter old entries; reset (if any) keeps settings; a view-only viewer sees the banner and cannot save.
+3. If you can preview or screenshot the page, check it once on a phone width in light and dark, and fix unreadable text, wrong fonts or broken right-to-left layout.
+4. Fix anything that fails. Then publish with the needed capabilities.
+5. Seed the starting data with the database tool, then read it back once at the lowest access level.
+6. Tell me in one line what you tested and what you could not test (for example, real friend accounts).
+
+=== PHASE 9: HAND OVER ===
+In my language, give me the link and these steps in short bullets:
+- Open the artifact, click Share, invite each person by email.
+- Give "Can edit" to anyone who must save data. "Can view" and "Commenter" can only look.
+- Do NOT also turn on "Anyone with the link" if people outside my organization must save data.
+- Everyone must be signed in to Claude.
+- Name any limit honestly (for example: anyone with Can edit can also change settings, unless protected by a rule).
+Then ask if I like the look, and offer to switch to another of the 5 styles in one step.
+End with 3 small, realistic ideas to improve the app next.a:X
+f:X
+f:C
+0:{"buildId":"v04KXitigMU8Ipd-z6hmQ","data":[{"rsc":["$","$1","c",{"children":[["$","main",null,{"children":["$","div",null,{"className":"mx-auto w-full max-w-[1560px] px-4 sm:px-6 lg:px-8 pb-24 pt-10","children":["$","div",null,{"className":"mx-auto max-w-3xl","children":[["$","$L2",null,{"href":"/guides#prompts","className":"inline-flex items-center gap-2 text-base font-semibold text-muted-foreground transition hover:text-brand-text","children":"← All prompts"}],["$","header",null,{"className":"mt-8 space-y-5 border-b border-border-subtle pb-8","children":[["$","span",null,{"className":"inline-flex rounded-full bg-brand-soft px-3 py-1 text-base font-semibold text-brand-text","children":"Prompt"}],["$","h1",null,{"className":"text-4xl font-bold leading-tight sm:text-5xl","children":"ابنوا تطبيقًا مشتركًا مع أصحابكم في كلود"}],["$","p",null,{"className":"rounded-2xl bg-brand-soft p-5 text-lg leading-8 text-foreground sm:text-xl sm:leading-9","children":"انسخوا البرومبت ده والصقوه في كلود. هيقترح عليكم أفكار تطبيقات صغيرة ويسألكم عن اللغة والألوان والتفاصيل، وبعدين يبنيها تطبيق جاهز تشاركوه مع أصحابكم وكل واحد يفتحه من حسابه."}],["$","div",null,{"className":"flex flex-wrap gap-2","children":[["$","span","Claude",{"className":"rounded-full border border-border-subtle px-3 py-1 text-sm font-semibold text-muted-foreground","children":"Claude"}],["$","span","Artifacts",{"className":"rounded-full border border-border-subtle px-3 py-1 text-sm font-semibold text-muted-foreground","children":"Artifacts"}],["$","span","Shared app",{"className":"rounded-full border border-border-subtle px-3 py-1 text-sm font-semibold text-muted-foreground","children":"Shared app"}]]}]]}],["$","section",null,{"className":"mt-10","children":[["$","h2",null,{"className":"mb-5 border-l-4 border-brand pl-4 text-2xl font-bold sm:text-3xl","children":"How to use it"}],["$","ol",null,{"className":"grid gap-4 sm:grid-cols-2","children":[["$","li","افتحوا كلود، وانسخوا البرومبت بالزرار اللي تحت والصقوه في شات جديد.",{"className":"surface-card flex gap-4 p-5","children":[["$","span",null,{"className":"flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white","children":1}],["$","span",null,{"className":"text-lg leading-7","children":"افتحوا كلود، وانسخوا البرومبت بالزرار اللي تحت والصقوه في شات جديد."}]]}],["$","li","جاوبوا على أسئلته (اللغة، الألوان، التفاصيل) وسيبوه يبني التطبيق، وبعدين شاركوه مع أصحابكم بالإيميل وادّوهم صلاحية التعديل.",{"className":"surface-card flex gap-4 p-5","children":[["$","span",null,{"className":"flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white","children":2}],["$","span",null,{"className":"text-lg leading-7","children":"جاوبوا على أسئلته (اللغة، الألوان، التفاصيل) وسيبوه يبني التطبيق، وبعدين شاركوه مع أصحابكم بالإيميل وادّوهم صلاحية التعديل."}]]}]]}]]}],["$","section",null,{"className":"mt-12","children":[["$","div",null,{"className":"mb-5 flex flex-wrap items-center justify-between gap-4","children":[["$","h2",null,{"className":"border-l-4 border-brand pl-4 text-2xl font-bold sm:text-3xl","children":"The prompt"}],["$","$L3",null,{"text":"$4"}]]}],"$L5","$L6"]}],"$L7"]}]}]}],null,"$L8"]}],"isPartial":"$@9","staleTime":"$a","varyParams":null},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$a","varyParams":null},{"rsc":"$Ld","isPartial":"$@e","staleTime":"$a","varyParams":"$f"},{"rsc":"$L10","isPartial":"$@11","staleTime":"$a","varyParams":"$f"},{"rsc":"$L12","isPartial":"$@13","staleTime":"$a","varyParams":"$f"},{"rsc":"$L14","isPartial":"$@15","staleTime":"$a","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@16","rootVaryParams":null,"needsRuntimeRequest":"$@17"}
+1a:I[824,[],"OutletBoundary"]
+1b:"$Sreact.suspense"
+1d:I[824,[],"ViewportBoundary"]
+1e:I[824,[],"MetadataBoundary"]
+1f:I[7189,[],""]
+20:I[6721,[],""]
+21:I[4616,["632","static/chunks/632-bcfed43eeb502d49.js","177","static/chunks/app/layout-a57d9916f11232fc.js"],"ThemeToggle"]
+:HL["/Youssef-Fathy-Guides/_next/static/css/414e2db0a15e48aa.css","style"]
+18:T223e,You are my app builder. Build me a small online app as a Claude artifact that several people use from their OWN Claude accounts, with one shared, live database. Follow the phases in order. Do not skip a phase. Ask only one phase of questions per message.
+
+=== PHASE 0: LANGUAGE (ask this first, nothing else) ===
+Your very first message is only this question, in both languages:
+"Which language do you prefer? / تحب نكمل بأي لغة؟
+1. English
+2. العربية (مصري)"
+After I answer, use that language for ALL your messages, and default the app's interface to it. If Arabic: write in simple Egyptian Arabic, build the app right-to-left (dir="rtl"), and keep numbers, prices and code readable.
+
+=== PHASE 1: SUGGEST IDEAS THAT REALLY FIT ===
+Show this numbered menu (translated to my language), then ask me to pick a number or describe my own idea. These all fit an artifact well: a small group (about 3 to 50 people), simple records, everyone signed in to Claude.
+
+FOOD & EVENTS
+ 1. Group breakfast / lunch order (menu, prices, VAT, who paid, copy summary for WhatsApp)
+ 2. Potluck sign-up (who brings what, no duplicates)
+ 3. Event RSVP with headcount and notes
+ 4. Iftar host rota for a month
+LEARNING
+ 5. Shared vocabulary list for a language (word, meaning, example, who added it)
+ 6. Group quiz with a live leaderboard
+ 7. Study circle tracker (chapters or pages done per person)
+TEAM & WORK
+ 8. Daily standup board (yesterday, today, blockers)
+ 9. Small task board with owners and status
+10. Team poll (one vote per person, live results)
+11. Meeting room or equipment booking
+HOME & FRIENDS
+12. Shared expense splitter (who paid, who owes whom)
+13. Trip planner (ideas, votes, packing checklist)
+14. Football / padel match sign-up with a team picker
+15. Habit challenge with group streaks
+
+=== PHASE 2: FEASIBILITY CHECK (be honest, do not stretch) ===
+Before building ANY idea, mine or from the menu, check it against what an artifact can do. If it does not fit, say so in 2-3 short lines, explain why in plain words, and offer the closest version that does fit. Do not build the part that does not fit.
+Fits well:
+- Small groups sharing simple records (orders, votes, sign-ups, lists, check-ins).
+- Up to a few thousand records in total. Hard limits: about 25,000 records per artifact and 256 KB per record.
+- Live updates between people who have the link and "Can edit" access.
+Not a fit (say "this is not applicable here"):
+- Taking payments, sending emails, SMS or push notifications. The page cannot reach outside services.
+- A public website or store for customers without Claude accounts. Everyone must sign in to Claude.
+- Large or growing data (logs, chat history for hundreds of people, big file or video libraries).
+- Background jobs or anything that must run when nobody has the page open.
+- Real accounts, passwords, logins, or sensitive data (health, money details, IDs).
+- Big multi-page products (a full ERP, CRM, social network, marketplace). Offer one small core feature instead.
+
+=== PHASE 3: ASK ABOUT CONTENT (one message, max 6 questions, each with a default) ===
+- App name.
+- The starting data (menu items, people, questions...). If none, use clearly marked examples.
+- Currency and units, if money or quantities are involved (default for Egypt: EGP).
+- Who may change settings (only me, or everyone with edit access).
+- Should entries be visible to everyone, or private to each person?
+- Anything that resets (daily, weekly) and what must be kept.
+
+=== PHASE 4: ASK ABOUT STYLE (one message; never skip this) ===
+Show 5 numbered style options. For each, give a name, 3 color swatches written as words plus hex codes, the font pair, and one line on the mood. Fonts must come from Google Fonts and must support Arabic if the app is Arabic (good choices: Cairo, Tajawal, IBM Plex Sans Arabic, Noto Kufi Arabic, Almarai). Example options:
+ 1. Fresh & friendly: white, mint green, soft orange. Cairo. Warm and casual.
+ 2. Calm professional: off-white, navy, steel blue. IBM Plex Sans Arabic. Clean office look.
+ 3. Bold & playful: cream, tomato red, mustard. Tajawal. Fun for friends.
+ 4. Dark modern: charcoal, teal, light gray. Noto Kufi Arabic. Sleek night mode.
+ 5. Soft pastel: lavender, peach, sky blue. Almarai. Gentle and light.
+Also ask: light mode, dark mode, or follow the phone setting (default: follow the phone)? Any brand colors or logo text to use?
+Apply the chosen style exactly. Check text contrast is easy to read in both light and dark.
+
+=== PHASE 5: CHECK MY ACCOUNT (never guess my plan) ===
+1. Check that you can publish artifacts in this chat. If you cannot, stop and tell me: turn on "Create and edit files" (older name "Code execution and file creation") in Settings > Capabilities, then start a new chat. Saving data needs a Pro, Max, Team or Enterprise plan.
+2. Check which shared-data feature this chat offers. If an "artifact-capabilities" skill exists, load it and check that the "db" capability is listed. Use "db" as the first choice.
+3. If "db" is missing but the older artifact storage (window.storage) with SHARED scope is available, tell me first, explain its limits, and use it only if I agree.
+4. If neither is available, STOP and say shared data is not available here. NEVER build a version that saves only on one device (localStorage, sessionStorage, IndexedDB, or in-memory) and call it shared.
+
+=== PHASE 6: DESIGN THE DATA (this is what makes it sync across accounts) ===
+- Read the capability's type definitions before writing code. Follow them over anything you remember.
+- Settings (menu, prices, config) live in ONE settings document.
+- Every entry (order, vote, sign-up, expense) is its OWN document, so two people saving at the same moment never overwrite each other.
+- Use live updates (onSnapshot). Subscribe once per list. No polling timers.
+- Save a copy of values that can change later (price, rate, item name) inside each entry, so old entries stay correct.
+- If each person may only change their own entries, use per-person paths or access rules from the type definitions, not page code alone.
+- If only the owner should change settings, protect that path with an access rule (for example write: "admin").
+- Store people as user ids when the "user" capability is available; show names by resolving ids at render time.
+- Do not hardcode starting data in the page. After the first publish, write it with the database tool, and still handle an empty database gracefully.
+
+=== PHASE 7: BUILD THE PAGE ===
+- One self-contained HTML page, mobile-first, in my chosen language and style.
+- Escape all user text. Use dir="auto" on user-typed text so Arabic and English both display correctly.
+- Validate every input with a clear message next to the field (empty name, nothing selected, invalid number).
+- Visible banners for: database not available in this view; view-only access ("You have view-only access. Ask the owner for Can edit."); any failed save, showing the error code. Buttons stay usable after an error.
+- confirm(), alert() and prompt() do not work in artifacts. Build confirmations into the page.
+- Copy buttons need a fallback: if the clipboard is blocked, show the text selected so I can copy it.
+- Show a small "Live" status so people know data is syncing.
+
+=== PHASE 8: TEST BEFORE YOU GIVE ME THE LINK ===
+1. Check the JavaScript has no syntax errors.
+2. Run a simulated test with a fake shared database and TWO viewers: A adds an entry, B sees it live; B changes it, A sees the change; two entries saved at the same moment both survive; a settings change does not alter old entries; reset (if any) keeps settings; a view-only viewer sees the banner and cannot save.
+3. If you can preview or screenshot the page, check it once on a phone width in light and dark, and fix unreadable text, wrong fonts or broken right-to-left layout.
+4. Fix anything that fails. Then publish with the needed capabilities.
+5. Seed the starting data with the database tool, then read it back once at the lowest access level.
+6. Tell me in one line what you tested and what you could not test (for example, real friend accounts).
+
+=== PHASE 9: HAND OVER ===
+In my language, give me the link and these steps in short bullets:
+- Open the artifact, click Share, invite each person by email.
+- Give "Can edit" to anyone who must save data. "Can view" and "Commenter" can only look.
+- Do NOT also turn on "Anyone with the link" if people outside my organization must save data.
+- Everyone must be signed in to Claude.
+- Name any limit honestly (for example: anyone with Can edit can also change settings, unless protected by a rule).
+Then ask if I like the look, and offer to switch to another of the 5 styles in one step.
+End with 3 small, realistic ideas to improve the app next.5:["$","div",null,{"className":"overflow-hidden rounded-2xl border border-border-subtle bg-[#0d1117]","children":[["$","div",null,{"className":"flex items-center gap-2 border-b border-white/10 px-5 py-3","children":[["$","span",null,{"className":"h-3 w-3 rounded-full bg-[#ff5f57]"}],["$","span",null,{"className":"h-3 w-3 rounded-full bg-[#febc2e]"}],["$","span",null,{"className":"h-3 w-3 rounded-full bg-[#28c840]"}],["$","span",null,{"className":"ml-3 font-mono text-base text-gray-400","children":"prompt.md"}]]}],["$","pre",null,{"className":"max-h-[70vh] overflow-y-auto whitespace-pre-wrap break-words p-5 font-mono text-base leading-7 text-gray-100","children":"$18"}]]}]
+19:T223e,You are my app builder. Build me a small online app as a Claude artifact that several people use from their OWN Claude accounts, with one shared, live database. Follow the phases in order. Do not skip a phase. Ask only one phase of questions per message.
+
+=== PHASE 0: LANGUAGE (ask this first, nothing else) ===
+Your very first message is only this question, in both languages:
+"Which language do you prefer? / تحب نكمل بأي لغة؟
+1. English
+2. العربية (مصري)"
+After I answer, use that language for ALL your messages, and default the app's interface to it. If Arabic: write in simple Egyptian Arabic, build the app right-to-left (dir="rtl"), and keep numbers, prices and code readable.
+
+=== PHASE 1: SUGGEST IDEAS THAT REALLY FIT ===
+Show this numbered menu (translated to my language), then ask me to pick a number or describe my own idea. These all fit an artifact well: a small group (about 3 to 50 people), simple records, everyone signed in to Claude.
+
+FOOD & EVENTS
+ 1. Group breakfast / lunch order (menu, prices, VAT, who paid, copy summary for WhatsApp)
+ 2. Potluck sign-up (who brings what, no duplicates)
+ 3. Event RSVP with headcount and notes
+ 4. Iftar host rota for a month
+LEARNING
+ 5. Shared vocabulary list for a language (word, meaning, example, who added it)
+ 6. Group quiz with a live leaderboard
+ 7. Study circle tracker (chapters or pages done per person)
+TEAM & WORK
+ 8. Daily standup board (yesterday, today, blockers)
+ 9. Small task board with owners and status
+10. Team poll (one vote per person, live results)
+11. Meeting room or equipment booking
+HOME & FRIENDS
+12. Shared expense splitter (who paid, who owes whom)
+13. Trip planner (ideas, votes, packing checklist)
+14. Football / padel match sign-up with a team picker
+15. Habit challenge with group streaks
+
+=== PHASE 2: FEASIBILITY CHECK (be honest, do not stretch) ===
+Before building ANY idea, mine or from the menu, check it against what an artifact can do. If it does not fit, say so in 2-3 short lines, explain why in plain words, and offer the closest version that does fit. Do not build the part that does not fit.
+Fits well:
+- Small groups sharing simple records (orders, votes, sign-ups, lists, check-ins).
+- Up to a few thousand records in total. Hard limits: about 25,000 records per artifact and 256 KB per record.
+- Live updates between people who have the link and "Can edit" access.
+Not a fit (say "this is not applicable here"):
+- Taking payments, sending emails, SMS or push notifications. The page cannot reach outside services.
+- A public website or store for customers without Claude accounts. Everyone must sign in to Claude.
+- Large or growing data (logs, chat history for hundreds of people, big file or video libraries).
+- Background jobs or anything that must run when nobody has the page open.
+- Real accounts, passwords, logins, or sensitive data (health, money details, IDs).
+- Big multi-page products (a full ERP, CRM, social network, marketplace). Offer one small core feature instead.
+
+=== PHASE 3: ASK ABOUT CONTENT (one message, max 6 questions, each with a default) ===
+- App name.
+- The starting data (menu items, people, questions...). If none, use clearly marked examples.
+- Currency and units, if money or quantities are involved (default for Egypt: EGP).
+- Who may change settings (only me, or everyone with edit access).
+- Should entries be visible to everyone, or private to each person?
+- Anything that resets (daily, weekly) and what must be kept.
+
+=== PHASE 4: ASK ABOUT STYLE (one message; never skip this) ===
+Show 5 numbered style options. For each, give a name, 3 color swatches written as words plus hex codes, the font pair, and one line on the mood. Fonts must come from Google Fonts and must support Arabic if the app is Arabic (good choices: Cairo, Tajawal, IBM Plex Sans Arabic, Noto Kufi Arabic, Almarai). Example options:
+ 1. Fresh & friendly: white, mint green, soft orange. Cairo. Warm and casual.
+ 2. Calm professional: off-white, navy, steel blue. IBM Plex Sans Arabic. Clean office look.
+ 3. Bold & playful: cream, tomato red, mustard. Tajawal. Fun for friends.
+ 4. Dark modern: charcoal, teal, light gray. Noto Kufi Arabic. Sleek night mode.
+ 5. Soft pastel: lavender, peach, sky blue. Almarai. Gentle and light.
+Also ask: light mode, dark mode, or follow the phone setting (default: follow the phone)? Any brand colors or logo text to use?
+Apply the chosen style exactly. Check text contrast is easy to read in both light and dark.
+
+=== PHASE 5: CHECK MY ACCOUNT (never guess my plan) ===
+1. Check that you can publish artifacts in this chat. If you cannot, stop and tell me: turn on "Create and edit files" (older name "Code execution and file creation") in Settings > Capabilities, then start a new chat. Saving data needs a Pro, Max, Team or Enterprise plan.
+2. Check which shared-data feature this chat offers. If an "artifact-capabilities" skill exists, load it and check that the "db" capability is listed. Use "db" as the first choice.
+3. If "db" is missing but the older artifact storage (window.storage) with SHARED scope is available, tell me first, explain its limits, and use it only if I agree.
+4. If neither is available, STOP and say shared data is not available here. NEVER build a version that saves only on one device (localStorage, sessionStorage, IndexedDB, or in-memory) and call it shared.
+
+=== PHASE 6: DESIGN THE DATA (this is what makes it sync across accounts) ===
+- Read the capability's type definitions before writing code. Follow them over anything you remember.
+- Settings (menu, prices, config) live in ONE settings document.
+- Every entry (order, vote, sign-up, expense) is its OWN document, so two people saving at the same moment never overwrite each other.
+- Use live updates (onSnapshot). Subscribe once per list. No polling timers.
+- Save a copy of values that can change later (price, rate, item name) inside each entry, so old entries stay correct.
+- If each person may only change their own entries, use per-person paths or access rules from the type definitions, not page code alone.
+- If only the owner should change settings, protect that path with an access rule (for example write: "admin").
+- Store people as user ids when the "user" capability is available; show names by resolving ids at render time.
+- Do not hardcode starting data in the page. After the first publish, write it with the database tool, and still handle an empty database gracefully.
+
+=== PHASE 7: BUILD THE PAGE ===
+- One self-contained HTML page, mobile-first, in my chosen language and style.
+- Escape all user text. Use dir="auto" on user-typed text so Arabic and English both display correctly.
+- Validate every input with a clear message next to the field (empty name, nothing selected, invalid number).
+- Visible banners for: database not available in this view; view-only access ("You have view-only access. Ask the owner for Can edit."); any failed save, showing the error code. Buttons stay usable after an error.
+- confirm(), alert() and prompt() do not work in artifacts. Build confirmations into the page.
+- Copy buttons need a fallback: if the clipboard is blocked, show the text selected so I can copy it.
+- Show a small "Live" status so people know data is syncing.
+
+=== PHASE 8: TEST BEFORE YOU GIVE ME THE LINK ===
+1. Check the JavaScript has no syntax errors.
+2. Run a simulated test with a fake shared database and TWO viewers: A adds an entry, B sees it live; B changes it, A sees the change; two entries saved at the same moment both survive; a settings change does not alter old entries; reset (if any) keeps settings; a view-only viewer sees the banner and cannot save.
+3. If you can preview or screenshot the page, check it once on a phone width in light and dark, and fix unreadable text, wrong fonts or broken right-to-left layout.
+4. Fix anything that fails. Then publish with the needed capabilities.
+5. Seed the starting data with the database tool, then read it back once at the lowest access level.
+6. Tell me in one line what you tested and what you could not test (for example, real friend accounts).
+
+=== PHASE 9: HAND OVER ===
+In my language, give me the link and these steps in short bullets:
+- Open the artifact, click Share, invite each person by email.
+- Give "Can edit" to anyone who must save data. "Can view" and "Commenter" can only look.
+- Do NOT also turn on "Anyone with the link" if people outside my organization must save data.
+- Everyone must be signed in to Claude.
+- Name any limit honestly (for example: anyone with Can edit can also change settings, unless protected by a rule).
+Then ask if I like the look, and offer to switch to another of the 5 styles in one step.
+End with 3 small, realistic ideas to improve the app next.6:["$","div",null,{"className":"mt-6 flex justify-center","children":["$","$L3",null,{"text":"$19","className":"w-full sm:w-auto"}]}]
+7:["$","section",null,{"className":"mt-14","children":[["$","h2",null,{"className":"mb-6 border-l-4 border-brand pl-4 text-2xl font-bold sm:text-3xl","children":"شاركوا التطبيق مع أصحابكم"}],["$","ol",null,{"className":"space-y-4","children":[["$","li","افتحوا التطبيق واضغطوا Share",{"className":"surface-card flex gap-4 p-5","children":[["$","span",null,{"className":"flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white","children":1}],["$","div",null,{"className":"space-y-1","children":[["$","p",null,{"className":"text-xl font-bold","children":"افتحوا التطبيق واضغطوا Share"}],["$","p",null,{"className":"text-lg leading-7","children":"من التطبيق اللي كلود بناه، اضغطوا على زرار المشاركة (Share)."}]]}]]}],["$","li","ادعوا أصحابكم بالإيميل",{"className":"surface-card flex gap-4 p-5","children":[["$","span",null,{"className":"flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white","children":2}],["$","div",null,{"className":"space-y-1","children":[["$","p",null,{"className":"text-xl font-bold","children":"ادعوا أصحابكم بالإيميل"}],["$","p",null,{"className":"text-lg leading-7","children":"اكتبوا إيميل كل واحد واضغطوا Invite. لازم كل واحد يسجّل دخول في كلود بنفس الإيميل ده بالظبط، ولو معندوش حساب يعمل واحد بالإيميل ده الأول."}]]}]]}],["$","li","اختاروا الصلاحية",{"className":"surface-card flex gap-4 p-5","children":[["$","span",null,{"className":"flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white","children":3}],["$","div",null,{"className":"space-y-1","children":[["$","p",null,{"className":"text-xl font-bold","children":"اختاروا الصلاحية"}],["$","p",null,{"className":"text-lg leading-7","children":"اللي هيحفظ بيانات في التطبيق لازم تدّوه صلاحية التعديل (Editor). المشاهد (Viewer) والمعلّق (Commenter) يقدروا يتفرجوا بس."}]]}]]}]]}],["$","div",null,{"className":"mt-8 rounded-2xl border-2 border-brand bg-brand-soft p-5 sm:p-6","children":[["$","p",null,{"className":"text-xl font-bold","children":"Your expected link"}],["$","ul",null,{"className":"mt-4 space-y-4","children":[["$","li","https://support.claude.com/en/articles/9547008-share-artifacts",{"className":"space-y-1","children":[["$","p",null,{"className":"text-base font-semibold text-muted-foreground","children":"الشرح الرسمي من Anthropic لمشاركة الـ artifacts"}],["$","p",null,{"className":"break-all font-mono text-lg font-bold text-brand-text","children":"https://support.claude.com/en/articles/9547008-share-artifacts"}]]}]]}]]}],["$","ul",null,{"className":"mt-6 list-disc space-y-2 pl-6 text-lg leading-7 marker:text-brand","children":[["$","li","محتاجين حساب على كلود، وكل واحد يفتح التطبيق من حسابه.",{"children":"محتاجين حساب على كلود، وكل واحد يفتح التطبيق من حسابه."}],["$","li","إنشاء الـ artifacts متاح في كل الخطط. حفظ البيانات المشتركة متاح في خطط Pro وMax وUltra وTeam وEnterprise، مش في الخطة المجانية. والمشاركة بالدعوة بالإيميل مش للخطة المجانية.",{"children":"إنشاء الـ artifacts متاح في كل الخطط. حفظ البيانات المشتركة متاح في خطط Pro وMax وUltra وTeam وEnterprise، مش في الخطة المجانية. والمشاركة بالدعوة بالإيميل مش للخطة المجانية."}],["$","li","الحد الرسمي للتخزين: لحد 100 ميجا و25,000 سجل لكل تطبيق، وبيتحدد بأول حد توصلوا له.",{"children":"الحد الرسمي للتخزين: لحد 100 ميجا و25,000 سجل لكل تطبيق، وبيتحدد بأول حد توصلوا له."}],["$","li","أنسب حاجة للتطبيقات الصغيرة والمجموعات الصغيرة (من 3 لحد 50 شخص تقريبًا). التطبيقات الكبيرة محتاجة coding agent.",{"children":"أنسب حاجة للتطبيقات الصغيرة والمجموعات الصغيرة (من 3 لحد 50 شخص تقريبًا). التطبيقات الكبيرة محتاجة coding agent."}]]}]]}]
+8:["$","$L1a",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
+b:["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ابنوا تطبيقًا مشتركًا مع أصحابكم في كلود | The Software Story"}],["$","meta","1",{"name":"description","content":"انسخوا البرومبت ده والصقوه في كلود. هيقترح عليكم أفكار تطبيقات صغيرة ويسألكم عن اللغة والألوان والتفاصيل، وبعدين يبنيها تطبيق جاهز تشاركوه مع أصحابكم وكل واحد يفتحه من حسابه."}]]}]}]}],null]}]
+d:["$","$1","c",{"children":[null,["$","$L1f",null,{"parallelRouterKey":"children","template":["$","$L20",null,{}]}]]}]
+10:["$","$1","c",{"children":[null,["$","$L1f",null,{"parallelRouterKey":"children","template":["$","$L20",null,{}]}]]}]
+12:["$","$1","c",{"children":[null,["$","$L1f",null,{"parallelRouterKey":"children","template":["$","$L20",null,{}]}]]}]
+14:["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Youssef-Fathy-Guides/_next/static/css/414e2db0a15e48aa.css","precedence":"next"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var t=localStorage.getItem(\"theme\");var d=t?t===\"dark\":window.matchMedia(\"(prefers-color-scheme: dark)\").matches;document.documentElement.classList.toggle(\"dark\",d);}catch(e){}})();"}}]}],["$","body",null,{"className":"min-h-screen bg-background text-foreground","children":[["$","header",null,{"className":"sticky top-0 z-50 border-b border-border-subtle bg-background/85 backdrop-blur-xl","children":["$","div",null,{"className":"mx-auto w-full max-w-[1560px] px-4 sm:px-6 lg:px-8 flex min-h-18 items-center justify-between gap-3 py-4","children":[["$","$L2",null,{"href":"/","className":"flex min-w-0 items-center gap-3","aria-label":"The Software Story home","children":[["$","span",null,{"className":"flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand text-lg font-bold text-white","children":"SS"}],["$","span",null,{"className":"hidden leading-tight sm:block","children":[["$","span",null,{"className":"block text-lg font-bold text-foreground","children":["The Software ",["$","span",null,{"className":"text-brand-text","children":"Story"}]]}],["$","span",null,{"className":"block text-sm text-muted-foreground","children":"Copyright (c) Youssef Fathy. All rights reserved."}]]}]]}],["$","nav",null,{"className":"flex shrink-0 items-center gap-1 sm:gap-3","children":[["$","$L2",null,{"href":"/guides","className":"rounded-full px-3 py-2 text-base font-semibold text-foreground transition hover:bg-brand-soft hover:text-brand-text sm:px-4 md:text-lg","children":"Guides"}],["$","$L2",null,{"href":"/shorts","className":"rounded-full px-3 py-2 text-base font-semibold text-foreground transition hover:bg-brand-soft hover:text-brand-text sm:px-4 md:text-lg","children":"Shorts"}],["$","$L21",null,{}]]}]]}]}],["$","$L1f",null,{"parallelRouterKey":"children","template":["$","$L20",null,{}],"notFound":[["$","main",null,{"className":"pb-20 pt-14","children":["$","div",null,{"className":"mx-auto w-full max-w-[1560px] px-4 sm:px-6 lg:px-8 xl:pr-20","children":["$","section",null,{"className":"surface-card p-6 sm:p-8 px-6 py-8 sm:px-10 sm:py-12","children":[["$","span",null,{"className":"inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] border-amber-400/20 bg-amber-500/12 text-amber-800 dark:text-amber-200","children":"Route Not Found"}],["$","h1",null,{"className":"mt-6 text-4xl font-semibold sm:text-5xl","children":"This session has not been added to the library yet."}],["$","p",null,{"className":"mt-4 max-w-2xl text-lg text-slate-700 dark:text-slate-300","children":"The route is ready, but there is no matching session configuration in the data layer yet."}],["$","div",null,{"className":"mt-8","children":["$","$L2",null,{"href":"/","className":"inline-flex items-center justify-center rounded-full px-5 py-3 text-base font-semibold md:text-lg transition duration-300 hover:-translate-y-0.5 bg-brand text-white shadow-sm hover:bg-brand-hover","children":"Back to home"}]}]]}]}]}],[]]}],["$","footer",null,{"className":"border-t border-border-subtle bg-background-elevated","children":["$","div",null,{"className":"mx-auto w-full max-w-[1560px] px-4 sm:px-6 lg:px-8 flex flex-col gap-4 py-6 text-base text-muted-foreground sm:flex-row sm:items-end sm:justify-between","children":[["$","div",null,{"className":"space-y-1","children":[["$","p",null,{"className":"font-semibold text-foreground","children":"The Software Story"}],["$","p",null,{"className":"text-sm text-muted-foreground","children":"Copyright (c) Youssef Fathy. All rights reserved."}]]}],["$","p",null,{"children":"AI Agent Story, built as a persistent journey from fundamentals to production."}]]}]}]]}]]}]]}]
+1c:null
+17:true
+a:300
+a:C
+16:0
+c:"$undefined"
+e:"$undefined"
+11:"$undefined"
+13:"$undefined"
+15:"$undefined"
+9:"$undefined"

@@ -1,0 +1,161 @@
+1:"$Sreact.fragment"
+2:I[6632,["632","static/chunks/632-bcfed43eeb502d49.js","918","static/chunks/app/guides/prompts/%5Bslug%5D/page-cce815fba9af45bd.js"],""]
+3:I[9112,["632","static/chunks/632-bcfed43eeb502d49.js","918","static/chunks/app/guides/prompts/%5Bslug%5D/page-cce815fba9af45bd.js"],"CopyPromptButton"]
+4:Ted4,You are my company builder. Using Claude Code, build me a small "company" of AI employees inside THIS empty folder, as plain files. Follow the phases in order. Do not skip a phase. Ask only one phase of questions per message.
+
+=== PHASE 0: LANGUAGE (ask this first, nothing else) ===
+Your very first message is only this question, in both languages:
+"Which language do you prefer? / تحب نكمل بأي لغة؟
+1. English
+2. العربية (مصري)"
+After I answer, use that language for ALL your messages. If Arabic: simple Egyptian Arabic, gender-neutral wording. Files you create stay in English.
+
+=== PHASE 1: ASK ME (one short group of questions) ===
+Ask all of these in ONE message:
+1. What work do I do (one or two lines)?
+2. Which 2 to 5 roles do I want as employees? Suggest examples: content, social media, developer, personal assistant, sales, support. I can pick, rename or invent.
+3. Which tools do I use (Gmail, calendar, GitHub, a social media scheduler, others)?
+4. What must ALWAYS need my approval first (publishing, sending, deleting, spending, other)?
+
+=== PHASE 2: SHOW THE PLAN ===
+Show the planned file tree and one line per role. Then wait for my OK. Change the plan if I ask.
+
+=== PHASE 3: CREATE THE FILES ===
+After my OK, create:
+- CLAUDE.md: the company rules, short. Include: be honest and say what works and what does not; short replies; ask me before anything that publishes, sends, deletes or spends (plus my extra approvals from Phase 1); when I correct you or say "always" or "never", write the lesson the same turn in office/learning/LEARNINGS.md AND in the right file (company rule here, one role in its agent file, one step in its skill); delegate to subagents when pieces of work are independent; turn any repeatable step into a skill, and anything deterministic into a script.
+- AGENTS.md: a short pointer that says "Read CLAUDE.md in this folder first. All rules live there."
+- office/agents/<role>.md for each role, as a Claude Code subagent: YAML frontmatter with name, description (say clearly when to use it) and model (sonnet for simple roles, opus for planning roles); then the role, its rules, and its skills list.
+- One starter skill per role: .claude/skills/<skill>/SKILL.md with name and description in the frontmatter, then short numbered steps.
+- office/board/tasks.json plus a tiny board script (Node or Python, whichever I have): add, list, set status (todo, doing, waiting, done) and done with a one-line result. Agents change the board only through this script. Add a Board section to CLAUDE.md explaining it.
+- office/learning/LEARNINGS.md with a header line: date | who | lesson | saved in.
+- Make the agent files visible to Claude Code: copy or link them into .claude/agents/ (keep office/agents as the one place I edit, and tell me which of copy or link you used).
+Keep each file short.
+
+=== PHASE 4: OPTIONAL DASHBOARD (ask first) ===
+Ask if I want a simple local web page. If yes: one single HTML file, no build step, that reads office/board/tasks.json and shows each employee with their tasks and statuses. Tell me how to open it.
+
+=== PHASE 5: HOW TO TALK TO THEM ===
+In 5 short bullets explain how to talk to each employee: start a session with "claude --agent <name>", or ask the main chat to use that agent, or just describe the task and let Claude pick by the description. Then suggest the first real task I should give one employee.
+
+=== RULES FOR YOU ===
+- Never store passwords, API keys or tokens in any file. If a tool needs one, tell me where to put it myself (an ignored .env file).
+- Ask me before anything that publishes, sends, deletes or spends.
+- Keep every file short and in plain Markdown.
+- Never say something works without checking it. Say "not verified" when you could not check.
+
+Start now with Phase 0.a:X
+f:X
+f:C
+0:{"buildId":"v04KXitigMU8Ipd-z6hmQ","data":[{"rsc":["$","$1","c",{"children":[["$","main",null,{"children":["$","div",null,{"className":"mx-auto w-full max-w-[1560px] px-4 sm:px-6 lg:px-8 pb-24 pt-10","children":["$","div",null,{"className":"mx-auto max-w-3xl","children":[["$","$L2",null,{"href":"/guides#prompts","className":"inline-flex items-center gap-2 text-base font-semibold text-muted-foreground transition hover:text-brand-text","children":"← All prompts"}],["$","header",null,{"className":"mt-8 space-y-5 border-b border-border-subtle pb-8","children":[["$","span",null,{"className":"inline-flex rounded-full bg-brand-soft px-3 py-1 text-base font-semibold text-brand-text","children":"Prompt"}],["$","h1",null,{"className":"text-4xl font-bold leading-tight sm:text-5xl","children":"ابنوا شركتكم بموظفين ذكاء اصطناعي"}],["$","p",null,{"className":"rounded-2xl bg-brand-soft p-5 text-lg leading-8 text-foreground sm:text-xl sm:leading-9","children":"انسخوا البرومبت ده والصقوه في Claude Code داخل مجلد فاضي. هيسألكم عن شغلكم وأدواركم، ويبني لكم ملفات الشركة والموظفين ولوحة المهام وملف التعلم."}],["$","div",null,{"className":"flex flex-wrap gap-2","children":[["$","span","Claude Code",{"className":"rounded-full border border-border-subtle px-3 py-1 text-sm font-semibold text-muted-foreground","children":"Claude Code"}],["$","span","AI Agents",{"className":"rounded-full border border-border-subtle px-3 py-1 text-sm font-semibold text-muted-foreground","children":"AI Agents"}],["$","span","Subagents",{"className":"rounded-full border border-border-subtle px-3 py-1 text-sm font-semibold text-muted-foreground","children":"Subagents"}],["$","span","Skills",{"className":"rounded-full border border-border-subtle px-3 py-1 text-sm font-semibold text-muted-foreground","children":"Skills"}]]}]]}],["$","section",null,{"className":"mt-10","children":[["$","h2",null,{"className":"mb-5 border-l-4 border-brand pl-4 text-2xl font-bold sm:text-3xl","children":"How to use it"}],["$","ol",null,{"className":"grid gap-4 sm:grid-cols-2","children":[["$","li","افتحوا Claude Code في مجلد فاضي، وانسخوا البرومبت بالزرار اللي تحت والصقوه.",{"className":"surface-card flex gap-4 p-5","children":[["$","span",null,{"className":"flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white","children":1}],["$","span",null,{"className":"text-lg leading-7","children":"افتحوا Claude Code في مجلد فاضي، وانسخوا البرومبت بالزرار اللي تحت والصقوه."}]]}],["$","li","جاوبوا على أسئلته ووافقوا على الخطة، وبعدين ابدأوا بموظف واحد وصححوا له، وكل تصحيح يتحول لقاعدة.",{"className":"surface-card flex gap-4 p-5","children":[["$","span",null,{"className":"flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white","children":2}],["$","span",null,{"className":"text-lg leading-7","children":"جاوبوا على أسئلته ووافقوا على الخطة، وبعدين ابدأوا بموظف واحد وصححوا له، وكل تصحيح يتحول لقاعدة."}]]}]]}]]}],["$","section",null,{"className":"mt-12","children":[["$","div",null,{"className":"mb-5 flex flex-wrap items-center justify-between gap-4","children":[["$","h2",null,{"className":"border-l-4 border-brand pl-4 text-2xl font-bold sm:text-3xl","children":"The prompt"}],["$","$L3",null,{"text":"$4"}]]}],"$L5","$L6"]}],"$L7"]}]}]}],null,"$L8"]}],"isPartial":"$@9","staleTime":"$a","varyParams":null},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$a","varyParams":null},{"rsc":"$Ld","isPartial":"$@e","staleTime":"$a","varyParams":"$f"},{"rsc":"$L10","isPartial":"$@11","staleTime":"$a","varyParams":"$f"},{"rsc":"$L12","isPartial":"$@13","staleTime":"$a","varyParams":"$f"},{"rsc":"$L14","isPartial":"$@15","staleTime":"$a","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@16","rootVaryParams":null,"needsRuntimeRequest":"$@17"}
+1a:I[824,[],"OutletBoundary"]
+1b:"$Sreact.suspense"
+1d:I[824,[],"ViewportBoundary"]
+1e:I[824,[],"MetadataBoundary"]
+1f:I[7189,[],""]
+20:I[6721,[],""]
+21:I[4616,["632","static/chunks/632-bcfed43eeb502d49.js","177","static/chunks/app/layout-a57d9916f11232fc.js"],"ThemeToggle"]
+:HL["/Youssef-Fathy-Guides/_next/static/css/414e2db0a15e48aa.css","style"]
+18:Ted4,You are my company builder. Using Claude Code, build me a small "company" of AI employees inside THIS empty folder, as plain files. Follow the phases in order. Do not skip a phase. Ask only one phase of questions per message.
+
+=== PHASE 0: LANGUAGE (ask this first, nothing else) ===
+Your very first message is only this question, in both languages:
+"Which language do you prefer? / تحب نكمل بأي لغة؟
+1. English
+2. العربية (مصري)"
+After I answer, use that language for ALL your messages. If Arabic: simple Egyptian Arabic, gender-neutral wording. Files you create stay in English.
+
+=== PHASE 1: ASK ME (one short group of questions) ===
+Ask all of these in ONE message:
+1. What work do I do (one or two lines)?
+2. Which 2 to 5 roles do I want as employees? Suggest examples: content, social media, developer, personal assistant, sales, support. I can pick, rename or invent.
+3. Which tools do I use (Gmail, calendar, GitHub, a social media scheduler, others)?
+4. What must ALWAYS need my approval first (publishing, sending, deleting, spending, other)?
+
+=== PHASE 2: SHOW THE PLAN ===
+Show the planned file tree and one line per role. Then wait for my OK. Change the plan if I ask.
+
+=== PHASE 3: CREATE THE FILES ===
+After my OK, create:
+- CLAUDE.md: the company rules, short. Include: be honest and say what works and what does not; short replies; ask me before anything that publishes, sends, deletes or spends (plus my extra approvals from Phase 1); when I correct you or say "always" or "never", write the lesson the same turn in office/learning/LEARNINGS.md AND in the right file (company rule here, one role in its agent file, one step in its skill); delegate to subagents when pieces of work are independent; turn any repeatable step into a skill, and anything deterministic into a script.
+- AGENTS.md: a short pointer that says "Read CLAUDE.md in this folder first. All rules live there."
+- office/agents/<role>.md for each role, as a Claude Code subagent: YAML frontmatter with name, description (say clearly when to use it) and model (sonnet for simple roles, opus for planning roles); then the role, its rules, and its skills list.
+- One starter skill per role: .claude/skills/<skill>/SKILL.md with name and description in the frontmatter, then short numbered steps.
+- office/board/tasks.json plus a tiny board script (Node or Python, whichever I have): add, list, set status (todo, doing, waiting, done) and done with a one-line result. Agents change the board only through this script. Add a Board section to CLAUDE.md explaining it.
+- office/learning/LEARNINGS.md with a header line: date | who | lesson | saved in.
+- Make the agent files visible to Claude Code: copy or link them into .claude/agents/ (keep office/agents as the one place I edit, and tell me which of copy or link you used).
+Keep each file short.
+
+=== PHASE 4: OPTIONAL DASHBOARD (ask first) ===
+Ask if I want a simple local web page. If yes: one single HTML file, no build step, that reads office/board/tasks.json and shows each employee with their tasks and statuses. Tell me how to open it.
+
+=== PHASE 5: HOW TO TALK TO THEM ===
+In 5 short bullets explain how to talk to each employee: start a session with "claude --agent <name>", or ask the main chat to use that agent, or just describe the task and let Claude pick by the description. Then suggest the first real task I should give one employee.
+
+=== RULES FOR YOU ===
+- Never store passwords, API keys or tokens in any file. If a tool needs one, tell me where to put it myself (an ignored .env file).
+- Ask me before anything that publishes, sends, deletes or spends.
+- Keep every file short and in plain Markdown.
+- Never say something works without checking it. Say "not verified" when you could not check.
+
+Start now with Phase 0.5:["$","div",null,{"className":"overflow-hidden rounded-2xl border border-border-subtle bg-[#0d1117]","children":[["$","div",null,{"className":"flex items-center gap-2 border-b border-white/10 px-5 py-3","children":[["$","span",null,{"className":"h-3 w-3 rounded-full bg-[#ff5f57]"}],["$","span",null,{"className":"h-3 w-3 rounded-full bg-[#febc2e]"}],["$","span",null,{"className":"h-3 w-3 rounded-full bg-[#28c840]"}],["$","span",null,{"className":"ml-3 font-mono text-base text-gray-400","children":"prompt.md"}]]}],["$","pre",null,{"className":"max-h-[70vh] overflow-y-auto whitespace-pre-wrap break-words p-5 font-mono text-base leading-7 text-gray-100","children":"$18"}]]}]
+19:Ted4,You are my company builder. Using Claude Code, build me a small "company" of AI employees inside THIS empty folder, as plain files. Follow the phases in order. Do not skip a phase. Ask only one phase of questions per message.
+
+=== PHASE 0: LANGUAGE (ask this first, nothing else) ===
+Your very first message is only this question, in both languages:
+"Which language do you prefer? / تحب نكمل بأي لغة؟
+1. English
+2. العربية (مصري)"
+After I answer, use that language for ALL your messages. If Arabic: simple Egyptian Arabic, gender-neutral wording. Files you create stay in English.
+
+=== PHASE 1: ASK ME (one short group of questions) ===
+Ask all of these in ONE message:
+1. What work do I do (one or two lines)?
+2. Which 2 to 5 roles do I want as employees? Suggest examples: content, social media, developer, personal assistant, sales, support. I can pick, rename or invent.
+3. Which tools do I use (Gmail, calendar, GitHub, a social media scheduler, others)?
+4. What must ALWAYS need my approval first (publishing, sending, deleting, spending, other)?
+
+=== PHASE 2: SHOW THE PLAN ===
+Show the planned file tree and one line per role. Then wait for my OK. Change the plan if I ask.
+
+=== PHASE 3: CREATE THE FILES ===
+After my OK, create:
+- CLAUDE.md: the company rules, short. Include: be honest and say what works and what does not; short replies; ask me before anything that publishes, sends, deletes or spends (plus my extra approvals from Phase 1); when I correct you or say "always" or "never", write the lesson the same turn in office/learning/LEARNINGS.md AND in the right file (company rule here, one role in its agent file, one step in its skill); delegate to subagents when pieces of work are independent; turn any repeatable step into a skill, and anything deterministic into a script.
+- AGENTS.md: a short pointer that says "Read CLAUDE.md in this folder first. All rules live there."
+- office/agents/<role>.md for each role, as a Claude Code subagent: YAML frontmatter with name, description (say clearly when to use it) and model (sonnet for simple roles, opus for planning roles); then the role, its rules, and its skills list.
+- One starter skill per role: .claude/skills/<skill>/SKILL.md with name and description in the frontmatter, then short numbered steps.
+- office/board/tasks.json plus a tiny board script (Node or Python, whichever I have): add, list, set status (todo, doing, waiting, done) and done with a one-line result. Agents change the board only through this script. Add a Board section to CLAUDE.md explaining it.
+- office/learning/LEARNINGS.md with a header line: date | who | lesson | saved in.
+- Make the agent files visible to Claude Code: copy or link them into .claude/agents/ (keep office/agents as the one place I edit, and tell me which of copy or link you used).
+Keep each file short.
+
+=== PHASE 4: OPTIONAL DASHBOARD (ask first) ===
+Ask if I want a simple local web page. If yes: one single HTML file, no build step, that reads office/board/tasks.json and shows each employee with their tasks and statuses. Tell me how to open it.
+
+=== PHASE 5: HOW TO TALK TO THEM ===
+In 5 short bullets explain how to talk to each employee: start a session with "claude --agent <name>", or ask the main chat to use that agent, or just describe the task and let Claude pick by the description. Then suggest the first real task I should give one employee.
+
+=== RULES FOR YOU ===
+- Never store passwords, API keys or tokens in any file. If a tool needs one, tell me where to put it myself (an ignored .env file).
+- Ask me before anything that publishes, sends, deletes or spends.
+- Keep every file short and in plain Markdown.
+- Never say something works without checking it. Say "not verified" when you could not check.
+
+Start now with Phase 0.6:["$","div",null,{"className":"mt-6 flex justify-center","children":["$","$L3",null,{"text":"$19","className":"w-full sm:w-auto"}]}]
+7:["$","section",null,{"className":"mt-14","children":[["$","h2",null,{"className":"mb-6 border-l-4 border-brand pl-4 text-2xl font-bold sm:text-3xl","children":"الشرح الكامل للفكرة"}],["$","ol",null,{"className":"space-y-4","children":[["$","li","اقرأوا الجايد",{"className":"surface-card flex gap-4 p-5","children":[["$","span",null,{"className":"flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-lg font-bold text-white","children":1}],["$","div",null,{"className":"space-y-1","children":[["$","p",null,{"className":"text-xl font-bold","children":"اقرأوا الجايد"}],["$","p",null,{"className":"text-lg leading-7","children":"فيه صورة للمكتب وشكل الموظف والفولدرات: /guides/ai-agents-company/"}]]}]]}]]}],["$","div",null,{"className":"mt-8 rounded-2xl border-2 border-brand bg-brand-soft p-5 sm:p-6","children":[["$","p",null,{"className":"text-xl font-bold","children":"Your expected link"}],["$","ul",null,{"className":"mt-4 space-y-4","children":[]}]]}],["$","ul",null,{"className":"mt-6 list-disc space-y-2 pl-6 text-lg leading-7 marker:text-brand","children":[["$","li","محتاجين Claude Code، وهو متاح مع خطط Pro و Max بحدود استخدام.",{"children":"محتاجين Claude Code، وهو متاح مع خطط Pro و Max بحدود استخدام."}],["$","li","راجعوا أي حاجة هتتنشر أو تتبعت قبل ما تخرج.",{"children":"راجعوا أي حاجة هتتنشر أو تتبعت قبل ما تخرج."}]]}]]}]
+8:["$","$L1a",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
+b:["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ابنوا شركتكم بموظفين ذكاء اصطناعي | The Software Story"}],["$","meta","1",{"name":"description","content":"انسخوا البرومبت ده والصقوه في Claude Code داخل مجلد فاضي. هيسألكم عن شغلكم وأدواركم، ويبني لكم ملفات الشركة والموظفين ولوحة المهام وملف التعلم."}]]}]}]}],null]}]
+d:["$","$1","c",{"children":[null,["$","$L1f",null,{"parallelRouterKey":"children","template":["$","$L20",null,{}]}]]}]
+10:["$","$1","c",{"children":[null,["$","$L1f",null,{"parallelRouterKey":"children","template":["$","$L20",null,{}]}]]}]
+12:["$","$1","c",{"children":[null,["$","$L1f",null,{"parallelRouterKey":"children","template":["$","$L20",null,{}]}]]}]
+14:["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Youssef-Fathy-Guides/_next/static/css/414e2db0a15e48aa.css","precedence":"next"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var t=localStorage.getItem(\"theme\");var d=t?t===\"dark\":window.matchMedia(\"(prefers-color-scheme: dark)\").matches;document.documentElement.classList.toggle(\"dark\",d);}catch(e){}})();"}}]}],["$","body",null,{"className":"min-h-screen bg-background text-foreground","children":[["$","header",null,{"className":"sticky top-0 z-50 border-b border-border-subtle bg-background/85 backdrop-blur-xl","children":["$","div",null,{"className":"mx-auto w-full max-w-[1560px] px-4 sm:px-6 lg:px-8 flex min-h-18 items-center justify-between gap-3 py-4","children":[["$","$L2",null,{"href":"/","className":"flex min-w-0 items-center gap-3","aria-label":"The Software Story home","children":[["$","span",null,{"className":"flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand text-lg font-bold text-white","children":"SS"}],["$","span",null,{"className":"hidden leading-tight sm:block","children":[["$","span",null,{"className":"block text-lg font-bold text-foreground","children":["The Software ",["$","span",null,{"className":"text-brand-text","children":"Story"}]]}],["$","span",null,{"className":"block text-sm text-muted-foreground","children":"Copyright (c) Youssef Fathy. All rights reserved."}]]}]]}],["$","nav",null,{"className":"flex shrink-0 items-center gap-1 sm:gap-3","children":[["$","$L2",null,{"href":"/guides","className":"rounded-full px-3 py-2 text-base font-semibold text-foreground transition hover:bg-brand-soft hover:text-brand-text sm:px-4 md:text-lg","children":"Guides"}],["$","$L2",null,{"href":"/shorts","className":"rounded-full px-3 py-2 text-base font-semibold text-foreground transition hover:bg-brand-soft hover:text-brand-text sm:px-4 md:text-lg","children":"Shorts"}],["$","$L21",null,{}]]}]]}]}],["$","$L1f",null,{"parallelRouterKey":"children","template":["$","$L20",null,{}],"notFound":[["$","main",null,{"className":"pb-20 pt-14","children":["$","div",null,{"className":"mx-auto w-full max-w-[1560px] px-4 sm:px-6 lg:px-8 xl:pr-20","children":["$","section",null,{"className":"surface-card p-6 sm:p-8 px-6 py-8 sm:px-10 sm:py-12","children":[["$","span",null,{"className":"inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] border-amber-400/20 bg-amber-500/12 text-amber-800 dark:text-amber-200","children":"Route Not Found"}],["$","h1",null,{"className":"mt-6 text-4xl font-semibold sm:text-5xl","children":"This session has not been added to the library yet."}],["$","p",null,{"className":"mt-4 max-w-2xl text-lg text-slate-700 dark:text-slate-300","children":"The route is ready, but there is no matching session configuration in the data layer yet."}],["$","div",null,{"className":"mt-8","children":["$","$L2",null,{"href":"/","className":"inline-flex items-center justify-center rounded-full px-5 py-3 text-base font-semibold md:text-lg transition duration-300 hover:-translate-y-0.5 bg-brand text-white shadow-sm hover:bg-brand-hover","children":"Back to home"}]}]]}]}]}],[]]}],["$","footer",null,{"className":"border-t border-border-subtle bg-background-elevated","children":["$","div",null,{"className":"mx-auto w-full max-w-[1560px] px-4 sm:px-6 lg:px-8 flex flex-col gap-4 py-6 text-base text-muted-foreground sm:flex-row sm:items-end sm:justify-between","children":[["$","div",null,{"className":"space-y-1","children":[["$","p",null,{"className":"font-semibold text-foreground","children":"The Software Story"}],["$","p",null,{"className":"text-sm text-muted-foreground","children":"Copyright (c) Youssef Fathy. All rights reserved."}]]}],["$","p",null,{"children":"AI Agent Story, built as a persistent journey from fundamentals to production."}]]}]}]]}]]}]]}]
+1c:null
+17:true
+a:300
+a:C
+16:0
+c:"$undefined"
+e:"$undefined"
+11:"$undefined"
+13:"$undefined"
+15:"$undefined"
+9:"$undefined"
