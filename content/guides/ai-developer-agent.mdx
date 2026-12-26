@@ -1,0 +1,344 @@
+---
+title: "موظف مطور بالذكاء الاصطناعي يحول شغلكم المتكرر لأدوات"
+slug: ai-developer-agent
+order: 11
+status: published
+date: 2026-12-26
+author: Youssef Mohamed Fathy
+summary: "دور الموظف المطور، وأدوات شركتنا بلينكاتها: الرد على الكومنتات، النشر على السوشيال ميديا، والمونتاج، وازاي تبنوا الشركة نفسها"
+tags: [Claude Code, AI Agents, GitHub, Instagram, Buffer MCP, Meta API, CapCut]
+---
+
+<div dir="rtl">
+
+## باختصار
+
+الموظف المطور شغلانته قاعدة واحدة: **أي شغل بيتكرر، يبقى أداة.**
+الأداة بتشتغل بنفس الشكل كل مرة، ومن غير ما الذكاء الاصطناعي يفكر من الأول، فبتوفر
+Tokens
+
+- **[الرد على الكومنتات](#tool-comments):** تبعت DM لكل حد يكتب الكلمة. الكود: أيوه، على GitHub
+- **[النشر على السوشيال](#tool-publish):** ترفع وتجدول الفيديو على المنصات. الكود: لأ، بس معاكم الخطوات والبرومبت
+- **[المونتاج](#tool-montage):** كابشن، مونتاج CapCut، لوجوهات. الكود: أيوه، على GitHub
+- **[الشركة](#company):** موظفين ومهام وقواعد. الكود: برومبت جاهز
+
+**ابدأوا بأداة واحدة بس:** أكتر حاجة بتعملوها بإيدكم كل أسبوع.
+
+<GuideImage
+  src="/guides/ai-developer-agent/dev-lab.jpg"
+  alt="شخصية المطور الكرتونية على مكتبها وجنبها ماكينة بتحول الشغل المتكرر لأداة"
+  caption="لقطة من الفيديو: نفس الشغل بيتكرر، يبقى أداة."
+/>
+
+## قبل ما تبدأوا (مرة واحدة)
+
+1. نزّلوا App Claude للكمبيوتر وافتحوا تبويب **Code** (محتاج اشتراك مدفوع):
+
+   [claude.com/download](https://claude.com/download)
+
+2. نزّلوا
+   [Git](https://git-scm.com/downloads)
+   و
+   [Python 3.14](https://www.python.org/downloads/)
+3. اعملوا فولدر فاضي، وافتحوه من Claude Code.
+
+الأوامر اللي تحت للـ Windows. ولو وقفتوا، ابعتوا صورة الشاشة لـ Claude واسألوه «أعمل ايه دلوقتي؟».
+
+## ضيفوا الموظف المطور
+
+ابعتوا الرسالة دي:
+
+```
+اعمل ملف دور لموظف مطور في .claude/agents/developer.md
+
+شغله:
+- لما يلاقي شغل بيتكرر، يقترح يحوله لأداة (script) ويقول لي هتوفر ايه.
+- يبني أصغر نسخة شغالة، ويجربها على مثال حقيقي قبل ما يقول خلصت.
+- يكتب في README ازاي أشغلها.
+
+قواعده:
+- أي حاجة بتنشر أو تبعت أو تمسح: يعمل تجربة من غير تنفيذ (dry run) ويستنى موافقتي.
+- المفاتيح في ملف .env بس، ومتظهرش في الشات أبدًا.
+
+اسألني: ايه أكتر حاجة بعملها بإيدي كل أسبوع؟
+```
+
+<span id="tool-comments"></span>
+
+## الأداة 1: الرد على الكومنتات
+
+حد يكتب الكلمة المتفق عليها تحت الريل، الأداة تبعت له الرابط في DM وترد على الكومنت. ومعاها صفحة على جهازكم بتوضح مين وصله ومين لأ.
+
+**الكود:**
+
+[github.com/YoussefFathy88/instagram-comment-to-dm](https://github.com/YoussefFathy88/instagram-comment-to-dm)
+
+<GuideImage
+  src="/guides/ai-developer-agent/comment-dm.jpg"
+  alt="رسم من الفيديو لكومنتات فيها كلمة guide ورسايل بتتبعت لأصحابها"
+  caption="رسم توضيحي من الفيديو، مش شاشة الأداة نفسها."
+/>
+
+**محتاجين:** حساب Instagram من نوع Professional وعام، وحساب مجاني على
+[Meta for Developers](https://developers.facebook.com)
+· الوقت: من 30 لـ 45 دقيقة أول مرة.
+
+### الطريقة السهلة: خلوا Claude يسطبها معاكم
+
+```
+اعمل clone للمشروع ده وسطبه عندي:
+https://github.com/YoussefFathy88/instagram-comment-to-dm
+
+اقرا ملف README، وامشي معايا خطوة خطوة، واستنى ردي بعد كل خطوة.
+أنا هحط المفتاح بإيدي في ملف .env، متطلبوش في الشات ومتعرضهوش.
+متبعتش أي رسالة لحد قبل ما توريني الـ dry run وأقول لك موافق.
+```
+
+### أو بإيدكم
+
+**1. التسطيب:**
+
+<div dir="ltr">
+
+```powershell
+git clone https://github.com/YoussefFathy88/instagram-comment-to-dm.git
+cd instagram-comment-to-dm\backend
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+copy ..\.env.example ..\.env
+```
+
+</div>
+
+**2. مفتاح Instagram:** اعملوا Meta App من خطوات README (الخطوة 2 و 3 و 4)، وحطوا المفتاح في
+`.env`
+وبعدين جربوا الأمر ده. بيقرا بس، ومبيبعتش حاجة:
+
+<div dir="ltr">
+
+```powershell
+.venv\Scripts\python -m app.cli setup-instagram --write
+```
+
+</div>
+
+**لو ظهر اسم حسابكم، يبقى الربط شغال.**
+
+**3. أول حملة:**
+
+<div dir="ltr">
+
+```powershell
+copy ..\campaigns\example.yaml ..\campaigns\my-reel.yaml
+.venv\Scripts\python -m app.cli engage-media
+```
+
+</div>
+
+افتحوا `my-reel.yaml` واكتبوا رابط الريل، والكلمة، ونص الرسالة.
+
+**4. تجربة من غير إرسال:**
+
+<div dir="ltr">
+
+```powershell
+.venv\Scripts\python -m app.cli engage-save ..\campaigns\my-reel.yaml
+.venv\Scripts\python -m app.cli engage-run --campaign my-reel --dry-run
+```
+
+</div>
+
+**5. لو كله تمام، ابعتوا لـ 5 بس الأول:**
+
+<div dir="ltr">
+
+```powershell
+.venv\Scripts\python -m app.cli engage-approve my-reel
+.venv\Scripts\python -m app.cli engage-run --campaign my-reel --max 5
+```
+
+</div>
+
+**6. خلوها ترد لوحدها كل ساعة** (طول ما الجهاز شغال):
+
+<div dir="ltr">
+
+```powershell
+.venv\Scripts\python -m app.cli engage-schedule --every 60
+```
+
+</div>
+
+**أكتر مشكلة بتحصل:** الكومنتات بتظهر 0. يبقى الـ App لسه مش
+**Published**
+(الخطوة 4 في README).
+
+**مهم:** Instagram بيسمح برسالة DM واحدة على كل كومنت، وخلال 7 أيام من الكومنت.
+
+<span id="tool-publish"></span>
+
+## الأداة 2: النشر على السوشيال ميديا
+
+فيديو واحد وكابشن لكل منصة، والأداة ترفعه وتجدوله. **كود الأداة بتاعتنا مش منشور**، بس دي نفس الطريقة.
+
+<GuideImage
+  src="/guides/ai-developer-agent/publish.jpg"
+  alt="رسم من الفيديو لزرار Publish وأربع نسخ من الفيديو مكتوب عليها Posted"
+  caption="لقطة من الفيديو: زرار واحد والفيديو يتجدول."
+/>
+
+**المنصات:**
+
+- **YouTube و TikTok و Instagram:** عن طريق
+  [Buffer](https://buffer.com)
+  · الخطة المجانية: 3 حسابات، و 10 بوستات مجدولة لكل حساب.
+- **صفحة Facebook:** عن طريق
+  [Meta Reels API](https://developers.facebook.com/docs/video-api/guides/reels-publishing)
+  مباشرة.
+
+**1. وصلوا Buffer بـ Claude** (من غير أوامر):
+
+- في App Claude اضغطوا **Plugins** من القايمة الجانبية.
+- دوروا على **Buffer** واضغطوا **Add**
+- اضغطوا **Connect** وسجلوا دخول بحسابكم في Buffer ووافقوا.
+
+**2. اتأكدوا إنه شغال:**
+
+```
+هات قنواتي في Buffer وقول لي ايه المتوصل.
+```
+
+**3. جهزوا صفحة Facebook** (لو عندكم صفحة):
+
+- لازم تكونوا **Admin** على الصفحة.
+- افتحوا
+  [Meta for Developers](https://developers.facebook.com/apps)
+  واعملوا **App** جديد.
+- خدوا **Page access token** بالصلاحيات دي:
+
+<div dir="ltr">
+
+```
+pages_show_list
+pages_read_engagement
+pages_manage_posts
+```
+
+</div>
+
+- حطوا المفتاح بإيدكم في ملف
+  `.env`
+  ومتبعتوهوش في الشات.
+
+**شاشات Meta بتتغير، فابعتوا الرسالة دي وامشوا معاه:**
+
+```
+امشي معايا خطوة خطوة عشان أجيب Page access token لصفحة Facebook، واستنى ردي بعد كل خطوة.
+أنا هحط المفتاح بإيدي في ملف .env، متطلبوش في الشات ومتعرضهوش.
+بعدها اقرا اسم الصفحة بس، من غير ما تنشر حاجة.
+```
+
+**لو ظهر اسم صفحتكم، يبقى الربط شغال.**
+
+**أكتر مشكلة قابلتني:** الـ App كان في وضع
+**Development**
+فالريلز ظهرت لأصحاب الأدوار جوه الـ App بس. خلوه
+**Live**
+
+**4. خلوه يبني الأداة:**
+
+```
+ابني لي أداة نشر ريلز بسيطة:
+- بتاخد الفيديوهات من فولدر اسمه to-post، وجنب كل فيديو ملف فيه الكابشن لكل منصة والميعاد.
+- بتجدول على YouTube و TikTok و Instagram عن طريق Buffer API، وصفحة Facebook عن طريق Meta Reels API.
+- Buffer محتاج رابط عام للفيديو: اقترح عليا مكان تخزين مؤقت واشرح لي تكلفته.
+- فيها dry run بيعرض الملخص من غير ما يرفع حاجة، ومبتنشرش غير لما أقول نعم.
+- لو منصة فشلت، متعيدش على اللي نجح.
+- بعد الجدولة تنقل الفيديو لفولدر posted.
+
+اقرا التوثيق الرسمي الأول، وابدأ بمنصة واحدة وجربها معايا بفيديو تجربة مجدول بعيد، ونمسحه بعدها.
+```
+
+شرح الموظف اللي بيستخدم الأداة:
+
+[موظف السوشيال ميديا](../ai-social-media-agent/)
+
+<span id="tool-montage"></span>
+
+## الأداة 3: المونتاج
+
+كلها مجانية هنا:
+
+[github.com/YoussefFathy88/Youssef-Fathy-Skills](https://github.com/YoussefFathy88/Youssef-Fathy-Skills)
+
+<GuideImage
+  src="/guides/ai-developer-agent/montage.jpg"
+  alt="رسم من الفيديو لقص السكوت من تصوير طويل عشان يبقى أقصر"
+  caption="لقطة من الفيديو: قص السكوت. أداة القص دي لسه مش من ضمن المنشور."
+/>
+
+- **Claude Captions:** كابشن بتوقيت مظبوط من أي فيديو، عربي وانجليزي · [تحميل](https://github.com/YoussefFathy88/Youssef-Fathy-Skills/raw/main/downloads/claude-captions.zip)
+- **CapCut Claude Montage:** كابشن وصور وفيديوهات جوه مشروع CapCut (Windows) · [تحميل](https://github.com/YoussefFathy88/Youssef-Fathy-Skills/raw/main/downloads/capcut-claude-montage.zip)
+- **Real Logos:** اللوجو الرسمي لأي منتج بيتذكر · [تحميل](https://github.com/YoussefFathy88/Youssef-Fathy-Skills/raw/main/downloads/real-logos.zip)
+
+**التسطيب:** حملوا الملف، وابعتوا:
+
+```
+الملف ده skill: [مكان ملف الـ ZIP]
+فكه في فولدر الـ skills بتاعي، وقول لي ناقص ايه عشان يشتغل (Python أو ffmpeg).
+```
+
+بعدها قولوا
+`caption this video`
+أو
+`montage on CapCut`
+
+<span id="company"></span>
+
+## الشركة نفسها
+
+الأدوات بتبقى أقوى لما كل موظف يستخدمها.
+
+<GuideImage
+  src="/guides/ai-developer-agent/tools.jpg"
+  alt="رسم من الفيديو لموظفين الشركة ومعاهم صناديق أدوات"
+  caption="لقطة من الفيديو: كل الموظفين بيستخدموا نفس الأدوات."
+/>
+
+**كل موظف = ملف دور + skills + أدوات + شات خاص.**
+
+- **المساعد الشخصي:** يقسم المهام ويتابعها
+- **المحتوى:** أفكار وسكريبت · [الجايد](../ai-content-strategist-agent/)
+- **المونتاج:** من التصوير للفيديو الجاهز · [الجايد](../ai-video-editor-agent/)
+- **السوشيال ميديا:** كابشن ونشر ورد على الكومنتات · [الجايد](../ai-social-media-agent/)
+- **المطور:** يبني الأدوات · أنتم هنا
+
+**ابنوها في 3 خطوات:**
+
+1. انسخوا البرومبت ده والصقوه في Claude Code جوه فولدر فاضي:
+   [برومبت بناء الشركة](https://yousseffathy88.github.io/Youssef-Fathy-Guides/guides/prompts/ai-company-builder/)
+2. جاوبوا على أسئلته، وابدأوا بموظفين اتنين بس.
+3. كل ما تصححوا حاجة، قولوا: «اكتبها كقاعدة». كده الغلطة متتكررش.
+
+الشرح الكامل بشكل الفولدرات:
+
+[ابنوا شركتكم الصغيرة بموظفين ذكاء اصطناعي](../ai-agents-company/)
+
+## بصراحة
+
+- محتاجين اشتراك Claude مدفوع، وكل ما الموظفين يزيدوا الحدود بتخلص أسرع.
+- الأداة اللي تنشر أو تبعت لازم تتجرب من غير تنفيذ الأول.
+- مش لازم أدوات كتير. ابنوا اللي بتستخدموه بجد.
+- الأسعار والشاشات بتتغير. اللي هنا اتراجع يوم 26 ديسمبر 2026.
+
+## المصادر
+
+- [Claude Code: نظرة عامة](https://code.claude.com/docs/en/overview)
+- [أداة الرد على الكومنتات (README)](https://github.com/YoussefFathy88/instagram-comment-to-dm)
+- [Meta: Private Replies](https://developers.facebook.com/docs/instagram-platform/private-replies)
+- [Buffer: ربط Claude](https://developers.buffer.com/guides/integrations/claude.html)
+- [Buffer: الأسعار](https://buffer.com/pricing)
+- [Meta: Reels Publishing](https://developers.facebook.com/docs/video-api/guides/reels-publishing)
+- [Youssef Fathy Skills](https://github.com/YoussefFathy88/Youssef-Fathy-Skills)
+
+</div>
