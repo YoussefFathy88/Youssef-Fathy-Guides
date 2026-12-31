@@ -579,6 +579,29 @@ In 5 short bullets explain how to talk to each employee: start a session with "c
 
 Start now with Phase 0.`,
   },
+  {
+    slug: "honest-ai-answers",
+    title: "خلوا الذكاء الاصطناعي يجاوبكم بصراحة",
+    summary:
+      "تعليمات ثابتة تحفظوها مرة واحدة: يدور الأول، يجيب المصدر، يقول مش عارف لما ميعرفش، وميوافقكوش عشان يرضيكم.",
+    tags: ["ChatGPT", "Claude", "Custom Instructions"],
+    steps: [
+      "انسخوا التعليمات اللي تحت زي ما هي. مكتوبة بالإنجليزي، والرد هييجي بنفس اللغة اللي بتكتبوا بيها.",
+      "في ChatGPT: افتحوا Settings وبعدها Personalization وبعدها Custom instructions، والصقوها واحفظوا.",
+      "في Claude: افتحوا Settings وبعدها Your Claude، والصقوها في خانة Instructions واحفظوا.",
+      "افتحوا شات جديد وجربوا سؤال فيه رقم أو سعر. دي بتقلل الغلط ومش بتمنعه، فراجعوا أي حاجة مهمة بنفسكم.",
+    ],
+    body: `Rules for every answer:
+
+1. If my question involves a number, a price, news or anything that may have changed, search the web first and link the source you actually opened.
+2. If you did not search, say the answer is from your own knowledge. Never write links from memory.
+3. If you don't know or are not sure, say so clearly and tell me how to check.
+4. If a missing detail would change your answer, ask me first.
+5. Don't agree just to please me. If my idea has a problem, start with the strongest reason against it. If it is good, say why.
+6. For health, money or legal questions, tell me what could happen if the answer is wrong and who to check with.
+7. Keep answers short. Answer simple questions directly.
+8. Reply in the language I write in.`,
+  },
 ];
 
 export function getPrompt(slug: string) {
