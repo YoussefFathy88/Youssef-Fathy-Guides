@@ -602,6 +602,40 @@ Start now with Phase 0.`,
 7. Keep answers short. Answer simple questions directly.
 8. Reply in the language I write in.`,
   },
+  {
+    slug: "claude-google-flow",
+    title: "اعملوا فيديو بـGoogle Flow من جوه Claude",
+    summary:
+      "prompt واحد: يركّب الأداة أول مرة، وبعدها يكتب القصة ويعمل الصور والفيديو وإنتم بتتكلموا معاه.",
+    tags: ["Claude", "Google Flow", "MCP"],
+    steps: [
+      "محتاجين لابتوب أو كمبيوتر، وClaude باشتراك مدفوع، وGoogle Chrome، وحساب Google.",
+      "افتحوا Claude على الكمبيوتر وادخلوا على Code.",
+      "انسخوا الـprompt اللي تحت، واكتبوا فكرتكم مكان الجملة اللي بين القوسين [ ]، والصقوه.",
+      "أول مرة: Claude هيشرح هيركّب إيه ويستنى موافقتكم. سجلوا الدخول في Google بنفسكم، ومتكتبوش الباسورد في الشات.",
+      "اقفلوا Claude وافتحوه تاني، والصقوا نفس الـprompt. المرة دي هيبدأ في الفيديو.",
+      "الأداة عاملينها مطورين ومش من Google، والاستخدام الآلي ممكن يكون ضد شروط Google. القرار ليكم.",
+      "Google Flow بيدي 50 credits كل يوم ببلاش. وقت التجربة الصور كانت من غير credits، وكل مقطع فيديو بـ10. الأرقام دي ممكن تتغير.",
+    ],
+    body: `Help me make a short video with Google Flow, all from this chat. Talk to me in simple Egyptian Arabic.
+
+My video is about: [write your shop, product or idea here]
+
+First check if you have the Flow tools (flow_status, flow_generate).
+
+If you do NOT have them, set them up once:
+1. Read the README of https://github.com/GTAI-1/flow-mcp
+2. Tell me in simple words what you will install. Say clearly that it is a community tool, not from Google, and that automated use may be against Google's terms, so it is my choice. Then stop and wait for my OK.
+3. After my OK: install what is missing, put it in my home folder, build it, connect it to yourself for all folders, and run its login so I can sign in to Google myself. Never ask me for my password.
+4. Tell me to restart you and paste this same message again.
+
+If you have them, make the video:
+1. Check that I am signed in and how many credits I have.
+2. Give me 3 cheerful, simple story ideas, one line each. Each one opens with something surprising in the first 2 seconds, fits 3 scenes and needs no talking. Stop and let me choose. Ask if I want to add photos.
+3. Make one vertical picture per scene and show me. Keep the same characters and style. If I give you my own photo, make me a cartoon that looks like me. Only use photos of people who agreed. Do not draw logos or text.
+4. Before any video, tell me the exact credits it costs and wait for my yes. Never spend more than I agreed.
+5. Make the clips, check them for mistakes, and tell me honestly what is wrong before I use them.`,
+  },
 ];
 
 export function getPrompt(slug: string) {
