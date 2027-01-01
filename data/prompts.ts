@@ -636,6 +636,41 @@ If you have them, make the video:
 4. Before any video, tell me the exact credits it costs and wait for my yes. Never spend more than I agreed.
 5. Make the clips, check them for mistakes, and tell me honestly what is wrong before I use them.`,
   },
+  {
+    slug: "planner-2027",
+    title: "اعملوا Planner 2027 بالـ design بتاعكم (مثال: أسوان)",
+    summary:
+      "مثال جاهز: Claude يبدأ من الـ Planner بتاعنا على GitHub ويضيف له مشهد أسوان. غيروا 4 سطور ويبقى بتاعكم.",
+    tags: ["Claude", "Planner", "Habits"],
+    steps: [
+      "افتحوا شات جديد على claude.ai. مش محتاجين Claude Code.",
+      "انسخوا الـ prompt. ده مثال عن أسوان.",
+      "غيروا الـ 4 سطور اللي تحت My design.",
+      "ارفعوا ملف الـ Planner مع الـ prompt. هتلاقوه في الـ guide، خطوة 2.",
+      "نزلوا wallpaper.html الجديد، وحطوه على Lively زي خطوة 3 في الـ guide.",
+    ],
+    body: `I want my own version of this planner:
+https://github.com/YoussefFathy88/Youssef-Fathy-Guides/tree/main/public/planner
+
+The ready file:
+https://yousseffathy88.github.io/Youssef-Fathy-Guides/planner/index.html
+
+Start from this file, do not write a new one. If I uploaded it here, use my upload. If you cannot open the link or get the whole file, ask me to upload it and do not guess what is inside.
+
+My design:
+- Scene: Aswan at sunset, with the Nile, the mountain and Nubian houses.
+- Each habit: a Nubian house. Its windows light up little by little as I get closer to my goal.
+- When I finish everything: fireworks over the Nile.
+- Colors: orange, blue and white.
+
+Add it as a fourth template next to the three that are there, and make it the one that opens first.
+
+Keep everything else as it is: the saved data, the cards, the sticky-note tasks and the My year screen. Draw everything with code, no image files, and keep the animation light for a laptop.
+
+Give me two files to download: index.html for the browser and wallpaper.html for the desktop wallpaper. The only difference is that the wallpaper file has data-mode="wall" in its <html> tag.
+
+At the end, test the buttons. Tell me what you tested and what you could not test. Talk to me in Egyptian Arabic.`,
+  },
 ];
 
 export function getPrompt(slug: string) {

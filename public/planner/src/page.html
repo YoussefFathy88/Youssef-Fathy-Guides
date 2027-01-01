@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Planner 2027</title>
+<meta name="description" content="A 2027 planner where every habit is a living thing. Free, no account, saved in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@300;400;500;600&family=Playpen+Sans+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+:root { --page:#0d1033; --card:#191c4d; --ink:#f4f1ff; --soft:#b9b6de; --line:#ffffff1f; --glow:#ff9ecb; --on:#2b0d26;
+  --show:"Rakkas","El Messiri",Georgia,serif; --text:"Readex Pro","Segoe UI",Tahoma,sans-serif; }
+* { box-sizing:border-box; margin:0 }
+body { background:var(--page); color:var(--ink); font:400 15px/1.5 var(--text); transition:background 1.2s; padding:16px; min-height:100vh }
+main { max-width:1480px; margin:auto; display:grid; gap:14px; grid-template-columns:repeat(12,minmax(0,1fr)) }
+button,input { font:inherit; color:inherit }
+button { cursor:pointer; border:0; background:none }
+:focus-visible { outline:3px solid var(--glow); outline-offset:2px }
+canvas { display:block; position:absolute; inset:0; width:100%; height:100% }
+#hero { grid-column:1/-1; position:relative; height:clamp(380px,60vh,620px); border-radius:26px; overflow:hidden; color:#fff; cursor:pointer }
+#hero .top { position:absolute; inset:0 0 auto; padding:24px 28px; display:flex; justify-content:space-between; gap:16px; pointer-events:none; text-shadow:0 1px 14px #0008 }
+#hero .top > * { pointer-events:auto }
+h1 { font:400 clamp(34px,4.2vw,62px)/1 var(--show) }
+#sub { margin-top:8px; font-size:15px; max-width:38ch }
+.tools { display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap; justify-content:flex-end; max-width:640px }
+.seg { display:flex; background:#0b0d2a80; border-radius:99px; padding:4px; backdrop-filter:blur(10px) }
+.seg button, .pill { padding:7px 14px; border-radius:99px; font-size:13px; color:#fff; text-shadow:none; white-space:nowrap }
+.pill { background:#0b0d2a80; backdrop-filter:blur(10px); padding:11px 15px }
+.seg button:hover, .pill:hover { background:#ffffff2e }
+.seg button[aria-pressed=true] { background:#fff; color:#1b1740 }
+#tip { position:absolute; z-index:3; transform:translate(-50%,-100%); background:#fff; color:#1b1740; padding:6px 12px; border-radius:12px; font-size:13px; pointer-events:none; opacity:0; transition:opacity .15s; white-space:nowrap }
+#past { position:absolute; bottom:18px; inset-inline-start:24px; background:#fff; color:#1b1740; border-radius:99px; padding:10px 18px; font-weight:500 }
+.card { position:relative; border-radius:22px; overflow:hidden; background:var(--card); min-height:290px; transition:background 1.2s; grid-column:span 4 }
+.scene { color:#fff; cursor:pointer }
+.scene .over { position:absolute; inset:0; padding:16px 18px; display:flex; flex-direction:column; justify-content:space-between; pointer-events:none }
+.scene .over button, .scene .over input { pointer-events:auto }
+h2 { font:400 25px/1.1 var(--show) }
+.val { font-size:14px; text-shadow:0 1px 8px #0007 }
+.scene h2 { text-shadow:0 1px 10px #0006 }
+.pm { display:flex; gap:8px; align-items:center }
+.pm button { min-width:42px; height:42px; padding:0 14px; border-radius:99px; background:#ffffff2b; font-weight:600; font-size:15px; backdrop-filter:blur(8px) }
+.pm button:hover { background:#ffffff4d }
+.pm .add { background:#fff; color:#1b1740 }
+.pm .add:hover { background:#ffe9c9 }
+#water { grid-column:span 3; grid-row:span 2 } #prayer { grid-column:span 5 } #quran { grid-column:span 4 }
+#sport { grid-column:span 5 } #sleep { grid-column:span 4 }
+#read { grid-column:span 5 } #tasks { grid-column:span 4 } #mine { grid-column:span 3 }
+#goals { grid-column:span 5; min-height:360px } #year { grid-column:span 7 }
+.five { display:grid; grid-template-columns:repeat(5,1fr); margin:0 -18px -16px }
+.five button { height:128px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:12px; font-size:13px; font-weight:500; text-shadow:0 1px 6px #000a }
+.five button:hover { background:linear-gradient(#fff0,#ffffff24) }
+.pad { padding:18px 20px }
+.row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line) }
+.row span { flex:1; min-width:0; overflow-wrap:anywhere }
+.row.done span { opacity:.55; text-decoration:line-through }
+.tick { width:26px; height:26px; flex:none; border-radius:50%; border:2px solid var(--soft); transition:.3s }
+.tick[aria-pressed=true] { background:var(--glow); border-color:var(--glow); box-shadow:0 0 18px var(--glow) }
+.x { color:var(--soft); padding:4px 8px; border-radius:8px } .x:hover { color:var(--ink); background:var(--line) }
+.in { width:100%; background:var(--line); border:0; border-radius:12px; padding:10px 14px }
+.in::placeholder { color:var(--soft); opacity:1 }
+.list { max-height:225px; overflow:auto; margin-top:6px } form { margin-top:12px }
+.empty { color:var(--soft); padding:14px 0 }
+#goals .three { position:absolute; inset:auto 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:14px 16px }
+#goals .g { text-align:center; min-width:0 }
+#goals input { background:#ffffff26; border:0; border-radius:10px; padding:7px 8px; text-align:center; width:100%; color:#fff }
+#goals input[type=number] { -moz-appearance:textfield; appearance:textfield; padding:7px 2px; font-size:13px } #goals input::-webkit-inner-spin-button { display:none }
+#goals input::placeholder { color:#fff; opacity:.85 }
+#goals .n { display:flex; gap:5px; margin-top:6px; align-items:center } #goals .n button { background:#fff; color:#1b1740; border-radius:10px; min-width:34px; height:34px; font-weight:600 }
+#cal { display:grid; gap:4px; margin-top:12px; direction:ltr }
+#cal > div { display:grid; grid-template-columns:54px repeat(31,minmax(0,1fr)); gap:4px; align-items:center; font-size:12px; color:var(--soft) }
+#cal button { aspect-ratio:1; border-radius:50%; background:var(--line); max-height:20px; justify-self:center; width:100%; max-width:20px }
+#cal button:disabled { cursor:default } #cal button.sel { outline:2px solid var(--ink); outline-offset:1px }
+#toast { position:fixed; bottom:24px; left:50%; transform:translate(-50%,90px); background:#fff; color:#1b1740; padding:12px 20px; border-radius:99px; transition:.3s; z-index:9; box-shadow:0 8px 30px #0006 } #toast.up { transform:translate(-50%,0) }
+#toast button { font-weight:600; text-decoration:underline; margin-inline-start:10px }
+dialog { margin:auto; border:0; border-radius:24px; background:var(--card); color:var(--ink); padding:26px; width:min(480px,94vw); max-height:92vh } dialog::backdrop { background:#05061ccc }
+dialog label { display:block; margin-top:14px } .hab { display:flex; align-items:center; gap:10px; padding:6px 0 } .hab label { flex:1; margin:0; display:flex; gap:10px; align-items:center } .hab input[type=number] { width:88px }
+input[type=checkbox] { width:20px; height:20px; accent-color:var(--glow) }
+.btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px } .btn { background:var(--line); border-radius:99px; padding:10px 18px } .btn.main { background:var(--glow); color:var(--on); font-weight:600 }
+.hint { color:var(--soft); font-size:13px; margin-top:12px }
+body.full { padding:0; overflow:hidden } body.full main { display:block; max-width:none } body.full #hero { height:100vh; border-radius:0 } body.full .card { display:none }
+ /* wallpaper: the left side stays free for desktop icons, the bottom for the taskbar */
+body.wall { padding:0; overflow:hidden; background:#000 } body.wall main { display:grid; max-width:none; height:calc(100vh - var(--bar,48px)); padding:126px 22px 18px; gap:12px; align-content:center; justify-content:right; grid-template-columns:repeat(2,clamp(200px,15vw,330px)); grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); max-height:1000px; align-self:center }
+body.wall #hero { position:fixed; inset:0 0 var(--bar,48px); height:auto; border-radius:0 } body.wall #hero .top { direction:ltr; padding-left:170px; padding-right:22px } body.wall h1, body.wall #sub { unicode-bidi:plaintext }
+body.wall .card { min-height:0; grid-column:auto !important; grid-row:auto; box-shadow:0 10px 30px #0005 } body.wall #prayer { grid-column:1/-1 !important }
+body.wall #prayer { order:1 } body.wall #water { order:2 } body.wall #quran { order:3 } body.wall #sport { order:4 }
+body.wall #sleep, body.wall #read, body.wall #tasks, body.wall #mine, body.wall #goals, body.wall #year, body.wall #bFull, body.wall #bWall { display:none }
+body.wall .scene .over { padding:12px 14px } body.wall h2 { font-size:21px } body.wall .val { font-size:12px } body.wall .five { position:absolute; inset:0; margin:0 } body.wall .five button { height:100% }
+body.wall .pm button { height:34px; min-width:34px; padding:0 11px; font-size:13px }
+@media (max-width:1340px), (max-height:680px) { body.wall main { padding-top:74px } body.wall h1 { font-size:30px } body.wall #sub { font-size:13px } body.wall #times { display:none } body.wall .tools { flex-wrap:nowrap } body.wall #hero .top { padding-top:16px } body.wall #water { grid-row:auto !important } body.wall #sport { grid-column:1/-1 !important } }
+#bSound { display:flex; gap:7px; align-items:center }
+/* my year */
+#yr { width:min(820px,94vw); padding:20px 22px 16px } #yr h2 { margin:0 0 10px } .shut { position:absolute; top:12px; inset-inline-end:14px; width:34px; height:34px; border-radius:50%; background:var(--line) }
+.pick { display:flex; flex-wrap:wrap; gap:6px } .pick button { background:var(--line); border-radius:99px; padding:6px 13px; font-size:13px } .pick [aria-pressed=true] { background:var(--glow); color:var(--on); font-weight:600 }
+.tiles { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:12px 0 } .tiles b { display:block; font-size:24px; line-height:1.15; font-weight:600 } .tiles span { font-size:12px; line-height:1.25; color:var(--soft); display:block }
+.ycal div { display:grid; grid-template-columns:48px repeat(31,1fr) 40px; gap:3px; align-items:center; margin-bottom:3px } .ycal span, .ycal em { font-size:12px; font-style:normal; color:var(--soft) } .ycal em { text-align:end }
+.ycal button { height:clamp(15px,2.5vh,22px); border-radius:4px; background:color-mix(in srgb,var(--glow) var(--p,0%),#00000045) } .ycal button:disabled { background:#00000018; cursor:default } .ycal .now { box-shadow:0 0 0 1.5px var(--soft) } .ycal .sel { box-shadow:0 0 0 2px var(--ink) }
+.info { min-height:36px; font-size:13px; line-height:1.4; margin-top:8px } .info button { text-decoration:underline; font-weight:600 }
+body.wall #past { left:170px; right:auto; z-index:3 }
+@media (max-width:1340px), (max-height:680px) { body.wall .pill { padding:11px } body.wall .seg button { padding:7px 10px } body.wall .tools { gap:5px } body.wall #bSound span { display:none } body.wall h1 { font-size:28px } }
+body.wall #set { margin:14px auto auto max(170px,calc(50vw - 320px)); width:min(640px,calc(100vw - 192px)); max-height:calc(100vh - var(--bar,48px) - 22px); padding:20px 24px } body.wall .habs { display:grid; grid-template-columns:1fr 1fr; gap:0 28px }
+body.wall #yr { margin:14px 22px auto auto; width:min(900px,calc(100vw - 192px)); max-height:calc(100vh - var(--bar,48px) - 22px) }
+@media (max-width:640px) { .tiles { grid-template-columns:repeat(3,1fr) } .ycal { overflow-x:auto } .ycal div { min-width:640px } }
+/* sticky notes on the wallpaper */
+body.wall #toast { bottom:calc(var(--bar,48px) + 14px) } body.wall #toast:not(.up) { visibility:hidden }
+#notes { display:none } body.wall #notes { --n:clamp(106px,9.2vw,150px); position:fixed; z-index:2; left:170px; top:136px; display:grid; grid-template-columns:repeat(4,var(--n)); gap:14px 12px; pointer-events:none; font-family:"Playpen Sans Arabic","Segoe Print",var(--text) }
+.note { position:relative; height:calc(var(--n)*.84); background:linear-gradient(160deg,#fff6,#fff0 45%),var(--c); color:#2a2140; rotate:var(--r); border-radius:3px 3px 16px 3px; box-shadow:0 10px 16px -6px #0007; pointer-events:auto; transition:scale .2s; animation:stick .4s cubic-bezier(.3,1.6,.5,1) } .note:hover { scale:1.06; z-index:2 }
+.note::before { content:""; position:absolute; top:-7px; left:50%; width:38%; height:14px; translate:-50%; background:#ffffff8c; rotate:-2deg; pointer-events:none; z-index:1 }
+.note .do { width:100%; height:100%; padding:11px 10px 5px; padding-inline-end:16px; display:flex; flex-direction:column; justify-content:space-between; text-align:start; border-radius:inherit }
+.txt { font-size:clamp(12.5px,1vw,16px); line-height:1.3; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere } .mad .txt { -webkit-line-clamp:2 }
+.foot { display:flex; align-items:center; gap:6px } .note i { font-style:normal; font-size:10.5px; line-height:1.15 } .face svg { display:block; height:calc(var(--n)*.22) }
+.no { position:absolute; top:0; inset-inline-end:0; width:24px; height:24px; z-index:2; font-size:11px; opacity:.55 } .no:hover { opacity:1 }
+.mad { animation:stick .4s, huff 5s 2s infinite } .note.pad { --c:#fff8e6; --r:1deg; padding:0 } .pad .do { align-items:center; justify-content:center; text-align:center; gap:3px; font-size:12.5px; line-height:1.2; padding:8px 4px 4px; white-space:nowrap } .plus { font-size:26px; line-height:.8 }
+.more { position:absolute; top:-8px; inset-inline-end:-8px; z-index:2; background:#2a2140; color:#fff; border-radius:99px; font-size:12px; padding:4px 9px }
+.bye { animation:bye 1s forwards; pointer-events:none } .stamp { position:absolute; inset:0; z-index:3; display:grid; place-items:center; font-weight:700; -webkit-text-stroke:3px #fff; paint-order:stroke; rotate:-14deg; color:#d3124a; font-size:calc(var(--n)*.2); animation:stamp .3s .05s both }
+.write { display:block; width:100%; height:calc(100% - 30px); padding:11px 9px 0; padding-inline-end:20px; scrollbar-width:none; text-align:start; border:0; outline:0; resize:none; background:none; color:inherit; font:inherit; font-size:13px; line-height:1.3 } .write::placeholder { color:#2a214099 } .pad .foot { padding:0 8px } .ok { white-space:nowrap; background:#2a2140; color:#fff; border-radius:99px; padding:4px 11px; font-size:11.5px }
+#keys { position:fixed; z-index:20; left:170px; bottom:calc(var(--bar,48px) + 10px); width:min(520px,calc(100vw - 190px)); padding:9px; display:grid; gap:5px; background:#1d1733f2; border-radius:18px; box-shadow:0 14px 34px #0008 } #keys div { display:flex; gap:5px; justify-content:center }
+#keys button { flex:1; max-width:60px; height:32px; border-radius:8px; background:#ffffff24; color:#fff; font-size:15px } #keys button:hover { background:#ffffff4d } #keys .wide { flex:1.6; max-width:90px; font-size:13px } #keys .space { flex:6; max-width:none; font-size:12px } #keys .go { background:#ffe27a; color:#2a2140 }
+.plane { position:fixed; width:60px; z-index:8; pointer-events:none; filter:drop-shadow(0 8px 8px #0005) }
+@keyframes stick { from { scale:.2; opacity:0 } } @keyframes stamp { from { scale:3; opacity:0 } } @keyframes bye { 0%,70% { scale:1 } 100% { scale:.15; rotate:200deg; opacity:.6 } } @keyframes huff { 0%,92%,100% { translate:0 } 94%,98% { translate:-3px } 96% { translate:3px } }
+@media (max-width:1340px) { body.wall #notes { grid-template-columns:repeat(3,var(--n)) } }
+@media (prefers-reduced-motion:reduce) { .note, .stamp { animation:none !important } }
+[hidden] { display:none !important }
+@media (max-width:1050px) { .card { grid-column:span 6 !important; grid-row:auto !important } #year,#goals { grid-column:1/-1 !important } }
+@media (max-width:640px) { body { padding:8px } .card { grid-column:1/-1 !important } #hero { height:540px } #hero .top { padding:16px; flex-direction:column } .tools { justify-content:flex-start } #cal { overflow-x:auto } #cal > div { min-width:560px } }
+</style>
+</head>
+<body>
+<main>
+  <section id="hero" aria-label="Your living scene">
+    <canvas id="sky"></canvas>
+    <div class="top">
+      <div><h1 id="hi"></h1><p id="sub"></p></div>
+      <div class="tools">
+        <div class="seg" id="tpls"></div><div class="seg" id="times"></div>
+        <button class="pill" id="bFull"></button><button class="pill" id="bWall"></button><button class="pill" id="bYear"></button><button class="pill" id="bSound"></button><button class="pill" id="bLang"></button><button class="pill" id="bSet"></button>
+      </div>
+    </div>
+    <div id="tip"></div><button id="past" hidden></button>
+  </section>
+  <section id="notes" aria-live="polite"></section>
+  <section class="card scene" id="water"></section>
+  <section class="card scene" id="prayer"></section>
+  <section class="card scene" id="quran"></section>
+  <section class="card scene" id="sport"></section>
+  <section class="card scene" id="sleep"></section>
+  <section class="card scene" id="read"></section>
+  <section class="card pad" id="tasks"></section>
+  <section class="card pad" id="mine"></section>
+  <section class="card scene" id="goals"></section>
+  <section class="card pad" id="year"></section>
+</main>
+<dialog id="set"></dialog>
+<dialog id="yr"></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
