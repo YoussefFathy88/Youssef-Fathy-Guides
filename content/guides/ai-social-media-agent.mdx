@@ -121,27 +121,27 @@ Meta App
 عدّلوا الأقواس بمعلوماتكم قبل ما تبعتوه. افتحوا الأول مشروع الشركة اللي عملتوه:
 
 ```
-ابني لي موظف سوشيال ميديا ذكاء اصطناعي جوه مشروعي.
+Build me an AI social media agent inside my project.
 
-1) اعمل ملف دور في .claude/agents/social-media-manager.md:
-   - بياخد ريل جاهز من فولدر [اسم الفولدر] وينشره على [المنصات بتاعتي].
-   - يسألني كل أسئلته في رسالة واحدة قبل ما يبدأ.
+1) Create a role file in .claude/agents/social-media-manager.md:
+   - It takes a finished reel from the folder [folder name] and publishes it to [my platforms].
+   - It asks me all its questions in one message before it starts.
 
-2) اعمل Skills في .claude/skills/:
-   - captions: كابشن مختلف لكل منصة بالعربي المصري، والكلمة المهمة في أول سطر، وهاشتاجات مناسبة لكل منصة.
-   - cover: يختار أحسن لقطة فيها وشكلي كويس وموضوع الفيديو، ويعرضها عليا.
-   - schedule: يجدول عن طريق Buffer MCP، ويقترح ميعاد، ويتأكد بعدها إن البوست اتسجل.
-   - ai-label: يقولي هل الريل محتاج علامة محتوى ذكاء اصطناعي، وليه.
-   - reach-check: لو ريل ريتشه ضعيف، يقارن أرقامه بباقي ريلزي ويقترح أسباب محتملة.
+2) Create skills in .claude/skills/:
+   - captions: a different caption for each platform in Egyptian Arabic, with the important word in the first line and hashtags that fit each platform.
+   - cover: picks the best frame where I look good and the topic is clear, and shows it to me.
+   - schedule: schedules through the Buffer MCP, suggests a time, and then checks that the post was saved.
+   - ai-label: tells me if the reel needs an AI content label, and why.
+   - reach-check: if a reel has weak reach, compares its numbers with my other reels and suggests possible reasons.
 
-3) قواعد في CLAUDE.md:
-   - ممنوع ينشر أو يجدول من غير ما يعرض عليا ملخص (الملف، الكابشن لكل منصة، الميعاد، المنصات) وأقول له «نعم».
-   - موافقتي على ريل لا تنطبق على الريل اللي بعده.
-   - لو منصة فشلت، ميعيدش الرفع على باقي المنصات، يبلغني بس.
-   - مفيش مفاتيح أو توكنز في الشات أو في أي ملف غير .env.
-   - بعد كل ريل، اسألني عن ملاحظاتي واكتبها كقاعدة أو Skill.
+3) Rules in CLAUDE.md:
+   - Never publish or schedule before showing me a summary (the file, the caption for each platform, the time, the platforms) and I say "yes".
+   - My approval for one reel does not count for the next one.
+   - If one platform fails, do not upload again to the others, just tell me.
+   - No keys or tokens in the chat or in any file except .env.
+   - After each reel, ask me for my notes and write them as a rule or a skill.
 
-ابدأ بملف الدور والقواعد واعرضهم عليا، وبعدين وصل Buffer MCP.
+Start with the role file and the rules and show them to me, then connect the Buffer MCP. Talk to me in Egyptian Arabic.
 ```
 
 ## ملاحظات بصراحة

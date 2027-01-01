@@ -49,18 +49,18 @@ Tokens
 ابعتوا الرسالة دي:
 
 ```
-اعمل ملف دور لموظف مطور في .claude/agents/developer.md
+Create a role file for a developer agent in .claude/agents/developer.md
 
-شغله:
-- لما يلاقي شغل بيتكرر، يقترح يحوله لأداة (script) ويقول لي هتوفر ايه.
-- يبني أصغر نسخة شغالة، ويجربها على مثال حقيقي قبل ما يقول خلصت.
-- يكتب في README ازاي أشغلها.
+Its job:
+- When it finds work that repeats, suggest turning it into a tool (script) and tell me what it will save.
+- Build the smallest version that works, and test it on a real example before saying it is done.
+- Write in the README how to run it.
 
-قواعده:
-- أي حاجة بتنشر أو تبعت أو تمسح: يعمل تجربة من غير تنفيذ (dry run) ويستنى موافقتي.
-- المفاتيح في ملف .env بس، ومتظهرش في الشات أبدًا.
+Its rules:
+- Anything that publishes, sends or deletes: do a dry run first and wait for my approval.
+- Keys stay in the .env file only, and never appear in the chat.
 
-اسألني: ايه أكتر حاجة بعملها بإيدي كل أسبوع؟
+Ask me: what do I do by hand the most every week? Talk to me in Egyptian Arabic.
 ```
 
 <span id="tool-comments"></span>
@@ -86,12 +86,12 @@ Tokens
 ### الطريقة السهلة: خلوا Claude يسطبها معاكم
 
 ```
-اعمل clone للمشروع ده وسطبه عندي:
+Clone this project and install it for me:
 https://github.com/YoussefFathy88/instagram-comment-to-dm
 
-اقرا ملف README، وامشي معايا خطوة خطوة، واستنى ردي بعد كل خطوة.
-أنا هحط المفتاح بإيدي في ملف .env، متطلبوش في الشات ومتعرضهوش.
-متبعتش أي رسالة لحد قبل ما توريني الـ dry run وأقول لك موافق.
+Read the README, take me step by step, and wait for my reply after each step.
+I will put the key in the .env file myself. Do not ask for it in the chat and never show it.
+Do not send a message to anyone before you show me the dry run and I say I approve.
 ```
 
 ### أو بإيدكم
@@ -205,7 +205,7 @@ copy ..\campaigns\example.yaml ..\campaigns\my-reel.yaml
 **2. اتأكدوا إنه شغال:**
 
 ```
-هات قنواتي في Buffer وقول لي ايه المتوصل.
+Get my Buffer channels and tell me which ones are connected.
 ```
 
 **3. جهزوا صفحة Facebook** (لو عندكم صفحة):
@@ -233,9 +233,9 @@ pages_manage_posts
 **شاشات Meta بتتغير، فابعتوا الرسالة دي وامشوا معاه:**
 
 ```
-امشي معايا خطوة خطوة عشان أجيب Page access token لصفحة Facebook، واستنى ردي بعد كل خطوة.
-أنا هحط المفتاح بإيدي في ملف .env، متطلبوش في الشات ومتعرضهوش.
-بعدها اقرا اسم الصفحة بس، من غير ما تنشر حاجة.
+Take me step by step to get a Page access token for my Facebook Page, and wait for my reply after each step.
+I will put the key in the .env file myself. Do not ask for it in the chat and never show it.
+Then read only the name of the Page, without publishing anything.
 ```
 
 **لو ظهر اسم صفحتكم، يبقى الربط شغال.**
@@ -248,15 +248,15 @@ pages_manage_posts
 **4. خلوه يبني الأداة:**
 
 ```
-ابني لي أداة نشر ريلز بسيطة:
-- بتاخد الفيديوهات من فولدر اسمه to-post، وجنب كل فيديو ملف فيه الكابشن لكل منصة والميعاد.
-- بتجدول على YouTube و TikTok و Instagram عن طريق Buffer API، وصفحة Facebook عن طريق Meta Reels API.
-- Buffer محتاج رابط عام للفيديو: اقترح عليا مكان تخزين مؤقت واشرح لي تكلفته.
-- فيها dry run بيعرض الملخص من غير ما يرفع حاجة، ومبتنشرش غير لما أقول نعم.
-- لو منصة فشلت، متعيدش على اللي نجح.
-- بعد الجدولة تنقل الفيديو لفولدر posted.
+Build me a simple tool that publishes reels:
+- It takes videos from a folder called to-post. Next to each video is a file with the caption for each platform and the time.
+- It schedules to YouTube, TikTok and Instagram through the Buffer API, and to the Facebook Page through the Meta Reels API.
+- Buffer needs a public link for the video: suggest a temporary storage place and explain what it costs.
+- It has a dry run that shows the summary without uploading anything, and it only publishes when I say yes.
+- If one platform fails, do not repeat the ones that worked.
+- After scheduling, it moves the video to a folder called posted.
 
-اقرا التوثيق الرسمي الأول، وابدأ بمنصة واحدة وجربها معايا بفيديو تجربة مجدول بعيد، ونمسحه بعدها.
+Read the official docs first. Start with one platform and test it with me using a test video scheduled far in the future, then we delete it.
 ```
 
 شرح الموظف اللي بيستخدم الأداة:
@@ -284,8 +284,8 @@ pages_manage_posts
 **التسطيب:** حملوا الملف، وابعتوا:
 
 ```
-الملف ده skill: [مكان ملف الـ ZIP]
-فكه في فولدر الـ skills بتاعي، وقول لي ناقص ايه عشان يشتغل (Python أو ffmpeg).
+This file is a skill: [path of the ZIP file]
+Unzip it into my skills folder, and tell me what is missing for it to work (Python or ffmpeg).
 ```
 
 بعدها قولوا
